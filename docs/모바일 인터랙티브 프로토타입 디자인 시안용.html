@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ClearClause · AI 계약서 위험 조항 검토</title>
+<style>
+:root{--blue:#315ef7;--ink:#17243a;--muted:#718096;--bg:#f5f7fb;--line:#e7ebf2;--red:#c94b4b;--amber:#d18a24;--navy:#14233d}
+*{box-sizing:border-box}body{margin:0;background:#e9edf4;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+.phone{max-width:440px;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:88px;box-shadow:0 0 40px #1c2d4818}
+.top{height:54px;padding:17px 22px 0;display:flex;justify-content:space-between;color:#748198;font-size:12px;font-weight:700}
+header{padding:12px 22px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:19px;letter-spacing:-.6px}.logo{width:34px;height:34px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-size:18px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e3eaff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+main{padding:4px 20px 24px}.screen{display:none}.screen.active{display:block}
+.eyebrow{font-size:11px;letter-spacing:1.3px;color:var(--blue);font-weight:800;text-transform:uppercase}
+h1{font-size:26px;line-height:1.3;letter-spacing:-1px;margin:8px 0 7px}h2{font-size:18px;letter-spacing:-.5px;margin:0 0 13px}p{line-height:1.6}.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(135deg,#1d3156,#315ef7);color:#fff;border-radius:23px;padding:22px;margin:17px 0 23px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff2c;border-radius:50%;right:-44px;top:-35px;box-shadow:0 0 0 20px #ffffff0b,0 0 0 40px #ffffff08}
+.hero .eyebrow{color:#c9d7ff}.hero h2{font-size:23px;line-height:1.35;margin:10px 0}.hero p{color:#d8e1ff;font-size:13px;margin:0 0 18px;max-width:250px}
+.primary{background:var(--blue);color:white;border-radius:14px;padding:15px 18px;font-weight:750;width:100%;box-shadow:0 7px 16px #315ef72b}.hero .primary{background:#fff;color:#244bd1;position:relative;z-index:1;box-shadow:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 10px}.stat b{display:block;font-size:22px;margin:7px 0 2px}.stat span{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.high{background:#fff0ef;color:var(--red)}.medium{background:#fff5e5;color:#a66a0c}.info{background:#edf4ff;color:#3c6eaa}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.doc{display:flex;gap:12px;align-items:center}.docicon{width:42px;height:48px;border-radius:11px;background:#edf2ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:calc(76px + env(safe-area-inset-bottom));padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+.nav button{background:none;color:#8994a7;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:4px}.nav button b{font-size:20px}.nav button.active{color:var(--blue)}
+.field{margin:17px 0}.field label{display:block;font-weight:750;font-size:13px;margin-bottom:8px}.field input,.field textarea{width:100%;border:1px solid #dce2ec;background:#fff;border-radius:13px;padding:14px;color:var(--ink);outline:none}.field textarea{min-height:210px;resize:vertical;line-height:1.65}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ef71a}
+.notice{padding:13px 14px;background:#eef3ff;border-radius:13px;color:#455a83;font-size:12px;line-height:1.55;margin:14px 0}.disclaimer{font-size:11px;line-height:1.6;color:#7b8798;background:#f0f2f6;padding:12px;border-radius:12px;margin:17px 0}
+.finding{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;margin:10px 0}.finding h3{font-size:15px;margin:9px 0 5px}.finding p{font-size:13px;color:#58677d;margin:5px 0}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{padding:9px 13px;background:#edf0f6;border-radius:20px;color:#68758b;font-size:12px;font-weight:700}.tabs button.active{background:#e4ebff;color:var(--blue)}
+.smallbtn{background:#edf2ff;color:var(--blue);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}
+.empty{text-align:center;padding:34px 15px;color:var(--muted)}.empty b{font-size:32px;display:block;margin-bottom:10px}
+.check{display:flex;gap:9px;font-size:12px;color:#68758b;line-height:1.5;align-items:flex-start}.check input{margin-top:3px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#182943;color:white;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30;white-space:nowrap}.toast.show{opacity:1}
+@media(min-width:600px){body{padding:24px 0}.phone{border-radius:30px;overflow:hidden;min-height:850px}.nav{bottom:24px;border-radius:0 0 30px 30px}}
+</style></head><body><div class="phone">
+<div class="top"><span>9:41</span><span>●●●　▰</span></div>
+<header><div class="brand"><span class="logo">C</span> ClearClause</div><div class="avatar">J</div></header>
+<main>
+<section id="home" class="screen active">
+<div class="eyebrow">CONTRACT CLARITY, MADE SIMPLE</div><h1>계약서, 서명하기 전에<br>한 번 더 살펴보세요.</h1><p class="muted">놓치기 쉬운 주의 문구를 쉬운 말과 확인 질문으로 정리해 드려요.</p>
+<div class="hero"><div class="eyebrow">SMART REVIEW</div><h2>복잡한 조항도<br>한눈에 명확하게</h2><p>계약서 내용을 입력하고 주의가 필요한 항목을 확인해 보세요.</p><button class="primary" onclick="go('review')">새 계약서 검토하기　→</button></div>
+<div class="section-head"><h2>검토 현황</h2><span class="muted">최근 활동</span></div>
+<div class="stats"><div class="stat"><span>높음</span><b id="homeHigh">0</b><span>주의 필요</span></div><div class="stat"><span>중간</span><b id="homeMed">0</b><span>확인 권장</span></div><div class="stat"><span>참고</span><b id="homeInfo">0</b><span>참고 사항</span></div></div>
+<div class="section-head"><h2>최근 검토</h2><button class="smallbtn" onclick="go('history')">전체 보기</button></div><div id="recent"><div class="card muted">아직 검토한 계약서가 없어요.</div></div>
+<div class="disclaimer">이 서비스는 법률 자문이 아닙니다. 자동 탐지 결과만으로 계약의 안전성이나 법적 효력을 판단할 수 없으며, 중요한 계약은 전문가에게 확인하세요.</div>
+</section>
+<section id="review" class="screen">
+<div class="eyebrow">NEW REVIEW</div><h1>계약서 검토 시작</h1><p class="muted">계약서 내용을 붙여넣으면 주의 문구와 확인할 질문을 정리합니다.</p>
+<div class="field"><label for="title">문서 이름</label><input id="title" placeholder="예: 용역 계약서 / 임대차 계약서"></div>
+<div class="tabs"><button class="active" onclick="inputTab('paste',this)">텍스트 붙여넣기</button><button onclick="inputTab('file',this)">파일 선택</button></div>
+<div id="pastePanel" class="field"><label for="contractText">계약서 내용</label><textarea id="contractText" placeholder="계약서 내용을 여기에 붙여넣으세요.&#10;&#10;예) 제1조 (계약기간) 본 계약은 ..."></textarea><div class="row muted"><span>개인정보·계좌번호 등은 가린 뒤 입력하세요.</span><span id="count">0자</span></div></div>
+<div id="filePanel" class="card" style="display:none"><b>파일 업로드</b><p class="muted">파일 선택 화면 예시입니다. 현재 저장소의 엔진은 텍스트 입력 기반이며 PDF·이미지 업로드/OCR 서버 처리는 아직 구현되지 않았습니다.</p><input type="file" accept=".txt,.pdf,.doc,.docx" id="fileInput" onchange="filePicked(this)"></div>
+<div class="notice">🔒 계약서에는 개인정보와 영업상 비밀이 포함될 수 있습니다. 실제 서비스 연결 전 저장·전송·삭제 정책을 확인하세요. 이 시안은 브라우저 안에서 샘플 규칙을 실행하며 서버로 전송하지 않습니다.</div>
+<label class="check"><input type="checkbox" id="agree"> 입력한 내용에 민감정보가 포함되지 않았는지 확인했고, 검토 보조 서비스의 한계를 이해했습니다.</label>
+<button class="primary" style="margin-top:18px" onclick="runReview()">계약서 검토하기　→</button>
+</section>
+<section id="result" class="screen">
+<div class="eyebrow">REVIEW REPORT</div><h1>검토 결과</h1><p class="muted" id="resultTitle">계약서 검토 요약</p>
+<div class="stats"><div class="stat"><span>높음</span><b id="rHigh">0</b></div><div class="stat"><span>중간</span><b id="rMed">0</b></div><div class="stat"><span>참고</span><b id="rInfo">0</b></div></div>
+<div class="notice" id="resultNotice">현재 규칙에서 탐지된 항목은 아래와 같습니다.</div>
+<div class="section-head"><h2>발견된 주의 조항</h2><span class="muted" id="findingCount"></span></div><div id="findings"></div>
+<div class="section-head"><h2>추가로 확인할 항목</h2></div><div id="missing" class="card"></div>
+<div class="disclaimer">중요: 이 결과는 규칙 기반 검토 보조 정보이며 법률 자문이 아닙니다. 규칙에 걸리지 않은 위험이 있을 수 있고, 법령·판례·계약 전체 맥락을 완전하게 판단하지 않습니다. 서명 전 전문가 확인을 권장합니다.</div>
+<button class="primary" onclick="saveReport()">결과 저장하기</button><button class="smallbtn" style="width:100%;margin-top:9px" onclick="go('history')">검토 기록 보기</button>
+</section>
+<section id="history" class="screen">
+<div class="eyebrow">YOUR REVIEWS</div><h1>검토 기록</h1><p class="muted">이 기기에서 진행한 시안 검토 내역입니다.</p>
+<div class="field"><input id="searchHistory" placeholder="문서 이름 검색" oninput="renderHistory()"></div><div id="historyList"></div>
+</section>
+<section id="settings" class="screen">
+<div class="eyebrow">PREFERENCES</div><h1>설정</h1>
+<div class="card"><div class="row"><b>서비스 안내</b><span class="pill info">BETA CONCEPT</span></div><p class="muted">ClearClause · 모바일 계약서 검토 보조 서비스</p></div>
+<div class="card"><b>개인정보 및 보관</b><p class="muted">실제 서비스에서는 원문 보관 여부, 암호화, 보존기간, 삭제 요청 및 백업 파기 정책을 명시해야 합니다. 이 프로토타입은 입력 내용을 서버로 전송하지 않습니다.</p></div>
+<div class="card"><b>검토 기준 안내</b><p class="muted">현재 기준은 예시 규칙이며 변호사 검토 또는 법령·판례 대조를 거친 법률 기준이 아닙니다.</p></div>
+<div class="card"><b>도움말</b><p class="muted">중요한 계약은 반드시 변호사 등 전문가의 검토를 받으세요.</p></div>
+<button class="smallbtn" onclick="clearHistory()">이 기기 검토 기록 초기화</button>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-screen="home" onclick="go('home')"><b>⌂</b>홈</button>
+<button data-screen="review" onclick="go('review')"><b>＋</b>검토</button>
+<button data-screen="history" onclick="go('history')"><b>▤</b>기록</button>
+<button data-screen="settings" onclick="go('settings')"><b>⚙</b>설정</button>
+</nav><div id="toast" class="toast"></div></div>
+<script>
+let current=null, historyData=[];
+try{historyData=JSON.parse(localStorage.getItem('cc_history')||'[]')}catch(e){historyData=[]}
+const samples=[
+{key:/자동\\s*갱신|별도.*통지.*갱신|갱신.*자동/,level:'medium',cat:'자동 갱신',title:'자동 갱신 조건을 확인하세요',desc:'계약이 자동으로 연장될 수 있습니다. 갱신을 원하지 않을 때 언제까지 어떤 방식으로 알려야 하는지 확인하세요.',ask:'갱신 거절 통지 기한과 통지 방법을 구체적으로 정할 수 있을까요?'},
+{key:/일방적?으로.{0,20}(해지|해제)|갑은.{0,30}(해지|해제).{0,30}(을의|상대방)/,level:'high',cat:'일방적 해지',title:'한쪽에만 해지 권한이 있는지 살펴보세요',desc:'한쪽 당사자에게만 계약을 끝낼 수 있는 권한이 주어질 수 있습니다.',ask:'양쪽 당사자에게 동일한 해지 사유와 시정 기간을 둘 수 있을까요?'},
+{key:/위약금.{0,30}(30\\s*%|[3-9]\\d\\s*%|100\\s*%)/,level:'high',cat:'높은 위약금',title:'위약금 규모와 산정 방식을 확인하세요',desc:'계약 금액 대비 위약금 비율이 크게 설정되어 있을 수 있습니다. 실제 손해와 관계없이 부담이 발생하는지 살펴보세요.',ask:'위약금 비율의 산정 근거와 상한을 명확히 할 수 있을까요?'},
+{key:/(모든|일체의|무제한).{0,20}(손해|책임)|책임.{0,20}제한하지 아니/,level:'high',cat:'책임 범위',title:'책임 범위가 지나치게 넓은지 확인하세요',desc:'책임의 한도나 제외 사유가 명확하지 않으면 예상보다 큰 부담이 생길 수 있습니다.',ask:'고의·중과실 등 예외를 제외하고 책임 한도를 계약 금액 등으로 정할 수 있을까요?'},
+{key:/저작권.{0,30}(귀속|양도)|지식재산권.{0,30}(갑에게|발주자에게)/,level:'medium',cat:'저작권 귀속',title:'결과물의 권리 귀속을 확인하세요',desc:'작업 결과물뿐 아니라 기존에 보유한 자료·도구의 권리까지 이전되는지 확인이 필요합니다.',ask:'기존 보유 저작물과 신규 결과물의 권리 범위를 구분해 명시할 수 있을까요?'},
+{key:/비밀유지.{0,30}(영구|기간.*없|종료.*후.*계속)|계약.*종료.*후.*비밀유지/,level:'medium',cat:'비밀유지 기간',title:'비밀유지 의무의 기간을 확인하세요',desc:'비밀유지 의무가 언제까지 적용되는지, 예외 정보는 무엇인지 확인하세요.',ask:'비밀정보의 범위와 의무 기간, 공개 예외를 구체화할 수 있을까요?'},
+{key:/(60\\s*일|두\\s*달|2개월).{0,20}(지급|정산)|지급.{0,25}(60\\s*일|두\\s*달|2개월)/,level:'medium',cat:'대금 지급 지연',title:'대금 지급 시점을 확인하세요',desc:'대금 지급까지 상당한 기간이 걸릴 수 있습니다. 지급 기준일과 지연 시 조치를 살펴보세요.',ask:'검수 완료일과 지급 기한, 지연 이자 기준을 명확히 할 수 있을까요?'}
+];
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='history')renderHistory();if(id==='home')renderRecent();window.scrollTo({top:0,behavior:'smooth'})}
+function inputTab(tab,el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');document.getElementById('pastePanel').style.display=tab==='paste'?'block':'none';document.getElementById('filePanel').style.display=tab==='file'?'block':'none'}
+document.getElementById('contractText').addEventListener('input',e=>document.getElementById('count').textContent=e.target.value.length.toLocaleString()+'자');
+function filePicked(el){if(el.files[0])toast('파일 선택됨 · 현재 시안은 텍스트 검토 데모입니다.')}
+function runReview(){const text=document.getElementById('contractText').value.trim();if(!text){toast('계약서 내용을 입력해 주세요.');return}if(!document.getElementById('agree').checked){toast('안내 내용을 확인하고 동의해 주세요.');return}
+let findings=[];samples.forEach((s,i)=>{if(s.key.test(text))findings.push({id:'F'+(i+1),level:s.level,cat:s.cat,title:s.title,desc:s.desc,ask:s.ask,excerpt:text.match(s.key)?.[0]||''})});
+let missing=[];if(!/계약기간|계약 기간|제\\s*\\d+\\s*조.{0,8}기간/.test(text))missing.push('계약 기간');if(!/대금|보수|금액|지급/.test(text))missing.push('대금 및 지급 조건');if(!/해지|해제|종료/.test(text))missing.push('해지 및 종료 조건');if(!/분쟁|관할|중재|준거법/.test(text))missing.push('분쟁 해결 방법');
+current={id:Date.now(),title:document.getElementById('title').value.trim()||'이름 없는 계약서',date:new Date().toLocaleString('ko-KR'),findings,missing,sourceLength:text.length};
+renderResult();go('result')}
+function renderResult(){const f=current.findings;let h=f.filter(x=>x.level==='high').length,m=f.filter(x=>x.level==='medium').length,i=f.length-h-m;document.getElementById('resultTitle').textContent=current.title;document.getElementById('rHigh').textContent=h;document.getElementById('rMed').textContent=m;document.getElementById('rInfo').textContent=i;document.getElementById('findingCount').textContent=f.length+'건';document.getElementById('resultNotice').textContent=f.length?`현재 데모 규칙에서 ${f.length}건의 주의 문구를 찾았습니다.`:'현재 규칙에서 탐지된 항목이 없습니다. 이것이 계약이 안전하다는 의미는 아닙니다.';document.getElementById('findings').innerHTML=f.length?f.map(x=>`<article class="finding"><span class="pill ${x.level}">${x.level==='high'?'높음':'중간'}</span><span class="muted">　${x.cat}</span><h3>${x.title}</h3><p>${x.desc}</p><p><b>확인할 질문</b><br>${x.ask}</p></article>`).join(''):'<div class="empty"><b>✓</b>현재 규칙에서 발견된 항목이 없습니다.<br><small>다른 위험이 존재할 수 있으므로 전문가 확인이 필요합니다.</small></div>';document.getElementById('missing').innerHTML=current.missing.length?'<ul>'+current.missing.map(x=>'<li>'+x+' 항목이 보이지 않습니다.</li>').join('')+'</ul>':'현재 규칙으로 확인한 필수 항목의 누락은 발견되지 않았습니다. 전체 내용 검토를 대체하지 않습니다.'}
+function saveReport(){if(!current)return;historyData=[current,...historyData.filter(x=>x.id!==current.id)];try{localStorage.setItem('cc_history',JSON.stringify(historyData))}catch(e){}toast('이 기기에 검토 결과를 저장했어요.');renderRecent()}
+function renderHistory(){let q=(document.getElementById('searchHistory')?.value||'').toLowerCase();let list=historyData.filter(x=>x.title.toLowerCase().includes(q));document.getElementById('historyList').innerHTML=list.length?list.map(x=>`<div class="card row"><div class="doc"><div class="docicon">▤</div><div><b>${x.title}</b><div class="muted">${x.date} · 주의 ${x.findings.length}건</div></div></div><button class="smallbtn" onclick="openSaved(${x.id})">보기</button></div>`).join(''):'<div class="empty"><b>▤</b>저장된 검토 기록이 없습니다.</div>'}
+function openSaved(id){current=historyData.find(x=>x.id===id);if(current){renderResult();go('result')}}
+function renderRecent(){let el=document.getElementById('recent');if(!el)return;el.innerHTML=historyData.length?historyData.slice(0,2).map(x=>`<div class="card row"><div class="doc"><div class="docicon">▤</div><div><b>${x.title}</b><div class="muted">${x.date} · 주의 ${x.findings.length}건</div></div></div><button class="smallbtn" onclick="openSaved(${x.id})">보기</button></div>`).join(''):'<div class="card muted">아직 검토한 계약서가 없어요.</div>';let f=historyData[0]?.findings||[];document.getElementById('homeHigh').textContent=f.filter(x=>x.level==='high').length;document.getElementById('homeMed').textContent=f.filter(x=>x.level==='medium').length;document.getElementById('homeInfo').textContent=f.filter(x=>x.level==='info').length}
+function clearHistory(){if(confirm('이 기기에 저장된 검토 기록을 모두 삭제할까요?')){historyData=[];localStorage.removeItem('cc_history');renderHistory();renderRecent();toast('기록을 삭제했습니다.')}}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+renderRecent();
+</script></body></html>
