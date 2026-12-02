@@ -62,6 +62,8 @@ function cleanLink(u: string): string | undefined {
   }
 }
 
+const SITE = "https://ai-contract-risk-reviewer.vercel.app";
+
 async function search(target: "licbyl" | "admbyl", oc: string, q: string, page: number): Promise<{ items: FormItem[]; total: number }> {
   const url = `${BASE}/DRF/lawSearch.do?OC=${encodeURIComponent(oc)}&target=${target}&type=JSON&search=1&display=30&page=${page}&query=${encodeURIComponent(q)}`;
   const r = await fetch(url, { headers: { accept: "application/json" }, cache: "no-store" });
@@ -90,9 +92,12 @@ export async function GET(req: Request) {
   // ?debug=1 : 법제처 응답 앞부분 확인용 (OC는 가림)
   if (oc && sp.get("debug") === "1") {
     const t = sp.get("target") === "admbyl" ? "admbyl" : "licbyl";
-    const r = await fetch(`${BASE}/DRF/lawSearch.do?OC=${encodeURIComponent(oc)}&target=${t}&type=JSON&search=1&display=2&query=${encodeURIComponent(sp.get("q") || "임대차")}`, { cache: "no-store" }).catch(() => null);
+    const headers: Record<string, string> = {};
+    if (sp.get("ref") === "1") { headers.referer = SITE + "/"; headers.origin = SITE; }
+    const r = await fetch(`${BASE}/DRF/lawSearch.do?OC=${encodeURIComponent(oc)}&target=${t}&type=JSON&search=1&display=2&query=${encodeURIComponent(sp.get("q") || "임대차")}`, { cache: "no-store", headers }).catch(() => null);
     const raw = r ? (await r.text()).replace(new RegExp(oc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "***").slice(0, 1500) : "fetch failed";
-    return json(200, { status: r?.status ?? 0, raw });
+    const egress = sp.get("ip") === "1" ? await fetch("https://api.ipify.org?format=json", { cache: "no-store" }).then((x) => x.json()).catch(() => null) : undefined;
+    return json(200, { status: r?.status ?? 0, raw, egress });
   }
   if (!oc) return json(503, { code: "NO_OC", message: "법제처 검색이 아직 설정되지 않았어요. 아래 자주 쓰는 표준계약서 목록을 이용해 주세요." });
   const q = (sp.get("q") || "").trim().slice(0, 40);
