@@ -6,6 +6,7 @@ import { loadCurrent, toggleChecked, type CurrentReview } from "@/lib/store";
 import { rangesFor, pieces } from "@/lib/highlight";
 import { SUGGEST } from "@/lib/suggest";
 import { HighIcon, MediumIcon, InfoIcon } from "@/components/Icons";
+import AiPanel from "@/components/AiPanel";
 import "../result/result.css";
 import "./finding.css";
 
@@ -112,6 +113,8 @@ function Detail() {
           </div>
         </>
       )}
+
+      <AiPanel cur={cur} setCur={setCur} f={f} i={i} clause={clause} onToast={setToast} />
 
       <button className={`check-btn${isChecked ? " on" : ""}`} aria-pressed={isChecked}
         onClick={() => { const c = toggleChecked(i); setChecked(c); setToast(c.includes(i) ? "확인함으로 표시했어요." : "표시를 지웠어요."); }}>

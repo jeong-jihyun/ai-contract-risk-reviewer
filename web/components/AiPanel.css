@@ -1,0 +1,22 @@
+/* AI 해설 (8단계) */
+.ai-panel { margin-top: 24px; padding: 16px; border-radius: var(--r-card); background: linear-gradient(180deg, #f2f5ff, #fff); border: 1px solid #d6e0fb; }
+.ai-head { display: flex; justify-content: space-between; align-items: center; }
+.ai-tag { font-size: 11px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 4px 8px; border-radius: 20px; }
+.ai-label { font-size: 13px; font-weight: 700; margin: 12px 0 8px; }
+.side-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.side-row button { min-height: var(--tap); border-radius: 12px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; color: #5b6779; }
+.side-row button.on { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.ai-consent-box { margin-top: 12px; background: var(--medium-soft); border-radius: 12px; padding: 10px 12px; color: #6b4a12; }
+.ai-btn { margin-top: 12px; }
+.ai-loading { margin-top: 14px; }
+.bar.indeterminate { height: 8px; border-radius: 8px; background: #e3e8f2; overflow: hidden; position: relative; }
+.bar.indeterminate span { position: absolute; top: 0; left: -40%; width: 40%; height: 100%; border-radius: 8px; background: var(--primary); animation: slide 1.2s ease-in-out infinite; }
+@keyframes slide { to { left: 100%; } }
+.ai-result { margin-top: 16px; }
+.ai-result h3 { font-size: 15px; margin: 16px 0 6px; }
+.ai-result p, .ai-result li { font-size: 15px; line-height: 24px; }
+.ai-result ul { margin: 0; padding-left: 20px; }
+.ai-rewrite { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px dashed #c9d6fb; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.ai-rewrite p { flex: 1; font-size: 14px; line-height: 22px; }
+.mail-box { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.ai-note { margin-top: 14px; }

@@ -6,7 +6,9 @@ const DRAFT = "cc.draft.v1";
 const CURRENT = "cc.current.v1";
 
 export interface Draft { title: string; text: string; savedAt: number }
-export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean; checked?: number[]; historyId?: string; dropped?: number }
+export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean; checked?: number[]; historyId?: string; dropped?: number; side?: Side; aiAgreed?: boolean; ai?: Record<number, AiNote> }
+export type Side = "갑" | "을" | "모름";
+export interface AiNote { plain: string; risks: string[]; rewrites: string[]; subject: string; message: string; model?: string; at: number }
 
 function get<T>(store: Storage | undefined, key: string): T | null {
   try {
@@ -45,7 +47,7 @@ export const saveCurrent = (c: CurrentReview) => {
 };
 /** 기록에서 다시 열기 (진행 화면 없이 결과로) */
 export const openFromHistory = (h: HistoryItem) =>
-  set(ss(), CURRENT, { title: h.title, text: h.text, result: h.result, createdAt: h.createdAt, checked: h.checked, historyId: h.id, shown: true });
+  set(ss(), CURRENT, { title: h.title, text: h.text, result: h.result, createdAt: h.createdAt, checked: h.checked, historyId: h.id, shown: true, side: h.side, aiAgreed: h.aiAgreed, ai: h.ai });
 /** 분석 진행 화면을 한 번 보여 줬다고 표시 (뒤로 가기로 돌아와도 다시 안 나오게) */
 export const markShown = () => { const c = loadCurrent(); if (c) saveCurrent({ ...c, shown: true }); };
 /** 상세 화면에서 '확인함'으로 표시한 항목 번호 (findings 순서) */
@@ -57,4 +59,13 @@ export const toggleChecked = (i: number): number[] => {
   const checked = [...s].sort((a, b) => a - b);
   saveCurrent({ ...c, shown: true, checked });
   return checked;
+};
+/** 지금 검토에 값 덧붙이기 (기록에도 같이 반영) */
+export const patchCurrent = (patch: Partial<CurrentReview>): CurrentReview | null => {
+  const c = loadCurrent();
+  if (!c) return null;
+  const n = { ...c, ...patch, shown: true };
+  set(ss(), CURRENT, n);
+  if (n.historyId) updateHistory(n.historyId, { side: n.side, aiAgreed: n.aiAgreed, ai: n.ai, checked: n.checked });
+  return n;
 };

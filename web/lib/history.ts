@@ -11,6 +11,9 @@ export interface HistoryItem {
   result: ReviewResult;
   createdAt: number;
   checked?: number[];
+  side?: "갑" | "을" | "모름";
+  aiAgreed?: boolean;
+  ai?: Record<number, { plain: string; risks: string[]; rewrites: string[]; subject: string; message: string; model?: string; at: number }>;
 }
 export interface Settings { retentionDays: number } // 0 = 직접 지울 때까지
 
