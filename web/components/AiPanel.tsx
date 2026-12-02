@@ -21,6 +21,7 @@ export default function AiPanel({ cur, setCur, f, i, clause, onToast }: {
   const [replyTo, setReplyTo] = useState("");
   const [mail, setMail] = useState<{ ready: boolean; remaining: number } | null>(null);
   const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
   useEffect(() => { setSubject(note?.subject || ""); setMsg(note?.message || ""); setMailOpen(false); setErr(""); }, [i, note?.at]);
   useEffect(() => { try { setReplyTo(localStorage.getItem(REPLY_KEY) || ""); } catch { /* 무시 */ } }, []);
@@ -73,6 +74,7 @@ export default function AiPanel({ cur, setCur, f, i, clause, onToast }: {
   }
   async function openMail() {
     setMailOpen(true);
+    setSent(false);
     try { setMail(await (await fetch("/api/mail")).json()); } catch { setMail({ ready: false, remaining: 0 }); }
   }
   async function send() {
@@ -87,7 +89,7 @@ export default function AiPanel({ cur, setCur, f, i, clause, onToast }: {
       if (!r.ok) throw new Error(j.message || `보내지 못했어요. (${r.status})`);
       setMail((m) => (m ? { ...m, remaining: j.remaining } : m));
       onToast(`보냈어요. 오늘 ${j.remaining}통 더 보낼 수 있어요.`);
-      setMailOpen(false);
+      setSent(true);
     } catch (e) {
       onToast((e as Error).message);
     } finally {
@@ -178,6 +180,12 @@ export default function AiPanel({ cur, setCur, f, i, clause, onToast }: {
                   </div>
                   <button className="btn-primary" onClick={send} disabled={sending}>{sending ? "보내는 중…" : "보내기"}</button>
                   {mail && <p className="hint">오늘 {mail.remaining}통 더 보낼 수 있어요. 보낸 메일은 앱에 저장되지 않아요.</p>}
+                  <p className="notice warn-soft">무료 발송이라 상대방의 <b>스팸(정크) 메일함</b>으로 갈 수 있어요. 보낸 뒤 카톡·문자로 &quot;메일 보냈어요, 스팸함도 확인해 주세요&quot;라고 한마디 남겨 주세요.</p>
+                  {sent && (
+                    <button className="btn-small" onClick={() => copy("방금 계약서 관련 메일을 보냈어요. 받은편지함에 없으면 스팸(정크) 메일함도 확인 부탁드려요.", "안내 문장을 복사했어요. 카톡에 붙여넣으세요.")}>
+                      &quot;스팸함 확인해 주세요&quot; 문장 복사
+                    </button>
+                  )}
                 </>
               )}
             </div>

@@ -20,3 +20,4 @@
 .ai-rewrite p { flex: 1; font-size: 14px; line-height: 22px; }
 .mail-box { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .ai-note { margin-top: 14px; }
+.notice.warn-soft { background: var(--medium-soft); color: #6b4a12; margin: 10px 0 8px; }
