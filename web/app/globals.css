@@ -23,6 +23,7 @@
   --pad-x: 20px;
   --nav-h: 76px;
   --tap: 44px;
+  --app-w: 440px;
 }
 
 * { box-sizing: border-box; }
@@ -44,7 +45,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 앱 틀 */
 .app {
-  max-width: 440px;
+  max-width: var(--app-w);
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--canvas);
@@ -125,7 +126,7 @@ p { margin: 0; }
 /* 하단 탭 */
 .nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: min(440px, 100%);
+  width: min(var(--app-w), 100%);
   height: calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
   background: #ffffffed; backdrop-filter: blur(16px);
@@ -140,10 +141,11 @@ p { margin: 0; }
 .nav a[aria-current="page"] { color: var(--primary); font-weight: 700; }
 .nav a[aria-current="page"] svg { stroke-width: 2.2; }
 
+/* 폴드 펼친 화면·태블릿·PC: 폰 틀 없이 폭만 넓힘 (하단 탭은 항상 바닥에 붙임) */
 @media (min-width: 600px) {
-  body { padding: 24px 0; }
-  .app { border-radius: 30px; overflow: hidden; min-height: 860px; }
-  .nav { bottom: 24px; border-radius: 0 0 30px 30px; }
+  :root { --app-w: 600px; }
+  .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); box-shadow: none; }
+  .nav { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
