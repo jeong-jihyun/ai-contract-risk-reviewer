@@ -100,6 +100,17 @@ export async function GET(req: Request) {
     const raw = r ? (await r.text()).replace(new RegExp(oc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "***").slice(0, 1500) : "fetch failed";
     return json(200, { status: r?.status ?? 0, raw });
   }
+  // ?check=검색어1|검색어2 : 분야별 목록 점검용 — 검색어마다 계약서 수와 앞 3개 이름만
+  if (oc && sp.get("check")) {
+    const qs = sp.get("check")!.split("|").map((x) => x.trim()).filter(Boolean).slice(0, 12);
+    const out = await Promise.all(qs.map(async (q) => {
+      const r = await Promise.allSettled([search("licbyl", oc, q, 1), search("admbyl", oc, q, 1)]);
+      const items = r.flatMap((x) => (x.status === "fulfilled" ? x.value.items : []));
+      const c = items.filter((x) => /계약/.test(x.name));
+      return { q, contracts: c.length, all: items.length, top: c.slice(0, 3).map((x) => x.name) };
+    }));
+    return json(200, out);
+  }
   if (!oc) return json(503, { code: "NO_OC", message: "법제처 검색이 아직 설정되지 않았어요. 아래 자주 쓰는 표준계약서 목록을 이용해 주세요." });
   const q = (sp.get("q") || "").trim().slice(0, 40);
   if (!q) return json(400, { code: "NO_QUERY", message: "찾을 이름을 적어 주세요. 예: 임대차, 근로, 하도급" });
