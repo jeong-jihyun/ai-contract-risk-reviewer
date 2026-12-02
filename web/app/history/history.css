@@ -1,0 +1,17 @@
+/* 검토 기록 (7단계) */
+.filter-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; padding-bottom: 2px; }
+.filter-tabs button { flex: none; min-height: 36px; padding: 0 13px; border-radius: 20px; background: #edf0f6; color: #68758b; font-size: 13px; font-weight: 700; }
+.filter-tabs button[aria-selected="true"] { background: var(--primary-soft); color: var(--primary); }
+.empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
+
+.h-card { display: flex; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); margin-bottom: 10px; overflow: hidden; }
+.h-main { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; padding: 14px; text-align: left; }
+.h-main .doc-icon { width: 42px; height: 46px; }
+.h-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.h-title { font-weight: 700; font-size: 15px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-meta { font-size: 12px; color: var(--muted); }
+.h-chips { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+.h-chips .lv { display: inline-flex; align-items: center; gap: 3px; }
+.h-done { color: var(--muted); }
+.h-done.all { color: var(--success); }
+.h-del { flex: none; min-width: 56px; border-left: 1px solid var(--line); color: var(--high); font-size: 13px; font-weight: 700; }

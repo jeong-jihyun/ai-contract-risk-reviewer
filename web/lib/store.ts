@@ -1,11 +1,12 @@
 /** 폰 브라우저 저장소. 사생활 보호 모드 등에서 저장이 막혀도 앱이 멈추지 않게 감싼다. */
 import type { ReviewResult } from "./engine";
+import { addHistory, updateHistory, type HistoryItem } from "./history";
 
 const DRAFT = "cc.draft.v1";
 const CURRENT = "cc.current.v1";
 
 export interface Draft { title: string; text: string; savedAt: number }
-export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean; checked?: number[] }
+export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean; checked?: number[]; historyId?: string; dropped?: number }
 
 function get<T>(store: Storage | undefined, key: string): T | null {
   try {
@@ -35,8 +36,16 @@ export const loadCurrent = () => get<CurrentReview>(ss(), CURRENT);
 /** 검토 결과를 저장하면서 쓰던 글도 바로 저장 (0.5초 자동 저장을 기다리지 않아도 돌아와서 고칠 수 있게) */
 export const saveCurrent = (c: CurrentReview) => {
   if (!c.shown) saveDraft({ title: c.title, text: c.text });
+  // 새 검토는 기록에 자동 저장 (원문 포함, 이 폰에만)
+  if (!c.historyId) {
+    const h = addHistory({ title: c.title, text: c.text, result: c.result, createdAt: c.createdAt, checked: c.checked });
+    if (h.ok) c = { ...c, historyId: h.id, dropped: h.dropped };
+  } else if (c.checked) updateHistory(c.historyId, { checked: c.checked });
   return set(ss(), CURRENT, c);
 };
+/** 기록에서 다시 열기 (진행 화면 없이 결과로) */
+export const openFromHistory = (h: HistoryItem) =>
+  set(ss(), CURRENT, { title: h.title, text: h.text, result: h.result, createdAt: h.createdAt, checked: h.checked, historyId: h.id, shown: true });
 /** 분석 진행 화면을 한 번 보여 줬다고 표시 (뒤로 가기로 돌아와도 다시 안 나오게) */
 export const markShown = () => { const c = loadCurrent(); if (c) saveCurrent({ ...c, shown: true }); };
 /** 상세 화면에서 '확인함'으로 표시한 항목 번호 (findings 순서) */

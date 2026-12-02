@@ -1,9 +1,19 @@
+"use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowIcon, HighIcon, MediumIcon, InfoIcon, ReviewIcon } from "@/components/Icons";
+import HistoryCard from "@/components/HistoryCard";
+import { listHistory, type HistoryItem } from "@/lib/history";
+import { openFromHistory } from "@/lib/store";
 
 export default function Home() {
-  // 6단계(기록)에서 폰 브라우저 저장소의 실제 수치로 바뀝니다.
-  const counts = { high: 0, medium: 0, info: 0 };
+  const router = useRouter();
+  const [recent, setRecent] = useState<HistoryItem[]>([]);
+  useEffect(() => setRecent(listHistory()), []);
+  // 검토 현황 = 가장 최근 검토 기준
+  const last = recent[0]?.result.counts;
+  const counts = { high: last?.["높음"] ?? 0, medium: last?.["중간"] ?? 0, info: last?.["참고"] ?? 0 };
 
   return (
     <>
@@ -22,7 +32,7 @@ export default function Home() {
 
       <div className="section-head">
         <h2>검토 현황</h2>
-        <span className="muted">최근 활동</span>
+        <span className="muted">{recent[0] ? "가장 최근 검토 기준" : "최근 활동"}</span>
       </div>
       <div className="stats">
         <div className="stat">
@@ -46,13 +56,19 @@ export default function Home() {
         <h2>최근 검토</h2>
         <Link href="/history" className="btn-small">전체 보기</Link>
       </div>
-      <div className="card empty-card">
-        <span className="doc-icon"><ReviewIcon size={24} /></span>
-        <div>
-          <p style={{ fontWeight: 600 }}>아직 검토한 계약서가 없어요.</p>
-          <p className="muted">검토하면 최근 결과와 주의 항목이 여기에 보여요.</p>
+      {recent.length ? (
+        recent.slice(0, 3).map((h) => (
+          <HistoryCard key={h.id} h={h} onOpen={() => { openFromHistory(h); router.push("/review/result"); }} />
+        ))
+      ) : (
+        <div className="card empty-card">
+          <span className="doc-icon"><ReviewIcon size={24} /></span>
+          <div>
+            <p style={{ fontWeight: 600 }}>아직 검토한 계약서가 없어요.</p>
+            <p className="muted">검토하면 최근 결과와 주의 항목이 여기에 보여요.</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="disclaimer" role="note">
         <strong>이 서비스는 법률 자문이 아닙니다.</strong>
