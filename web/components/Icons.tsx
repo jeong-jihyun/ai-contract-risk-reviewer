@@ -30,3 +30,6 @@ export const MediumIcon = ({ size = 14 }: P) => (
 export const InfoIcon = ({ size = 14 }: P) => (
   <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
 );
+export const FormsIcon = ({ size = 22 }: P) => (
+  <svg {...base(size)}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 11h8M8 15h5" /><path d="M15 17l1.5 1.5L19 16" /></svg>
+);

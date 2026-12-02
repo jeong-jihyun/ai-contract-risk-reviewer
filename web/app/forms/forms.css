@@ -1,0 +1,21 @@
+/* 표준계약서 찾기 (10단계 추가) */
+.search-row { display: flex; gap: 8px; margin-top: 14px; }
+.search-row input { flex: 1; min-width: 0; min-height: var(--tap); border: 1px solid #dce2ec; border-radius: 13px; padding: 0 14px; font-size: 16px; background: var(--surface); }
+.search-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px #315ef71a; }
+.search-row .btn-small { min-width: 64px; justify-content: center; }
+.set-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: var(--tap); padding: 0 14px; border-radius: 20px; background: #edf0f6; color: #5b6779; font-size: 13px; font-weight: 700; border: 1.5px solid transparent; }
+.chips button.on { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.ai-loading { margin-top: 16px; }
+.bar.indeterminate { height: 8px; border-radius: 8px; background: #e3e8f2; overflow: hidden; position: relative; }
+.bar.indeterminate span { position: absolute; top: 0; left: -40%; width: 40%; height: 100%; border-radius: 8px; background: var(--primary); animation: slide 1.2s ease-in-out infinite; }
+@keyframes slide { to { left: 100%; } }
+.mini-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); min-height: var(--tap); }
+.mini-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 16px; margin-bottom: 10px; }
+.form-card h3 { font-size: 15px; line-height: 22px; margin: 6px 0 2px; }
+.form-card .src { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 20px; }
+.form-card .src.law { background: var(--primary-soft); color: var(--primary); }
+.form-card .src.adm { background: var(--medium-soft); color: var(--medium-text); }
+.empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }

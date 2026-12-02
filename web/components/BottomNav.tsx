@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HomeIcon, ReviewIcon, HistoryIcon, SettingsIcon } from "./Icons";
+import { HomeIcon, ReviewIcon, HistoryIcon, SettingsIcon, FormsIcon } from "./Icons";
 
 const TABS = [
   { href: "/", label: "홈", Icon: HomeIcon },
   { href: "/review", label: "검토", Icon: ReviewIcon },
+  { href: "/forms", label: "양식", Icon: FormsIcon },
   { href: "/history", label: "기록", Icon: HistoryIcon },
   { href: "/settings", label: "설정", Icon: SettingsIcon },
 ];

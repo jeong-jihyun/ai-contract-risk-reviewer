@@ -127,10 +127,10 @@ p { margin: 0; }
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: min(440px, 100%);
   height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
   background: #ffffffed; backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(4, 1fr); z-index: 10;
+  display: grid; grid-template-columns: repeat(5, 1fr); z-index: 10;
 }
 .nav a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;

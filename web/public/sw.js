@@ -2,8 +2,8 @@
 // - 화면(페이지)·앱 코드는 인터넷이 없을 때도 열리게 저장
 // - /api/* (AI·메일·사진 다시 읽기)는 절대 저장하지 않음
 // - 페이지는 '인터넷 먼저, 안 되면 저장본'이라 새 버전이 바로 반영됨
-const CACHE = "cc-v1";
-const PAGES = ["/", "/review", "/review/result", "/review/finding", "/review/report", "/history", "/settings"];
+const CACHE = "cc-v2";
+const PAGES = ["/", "/review", "/review/result", "/review/finding", "/review/report", "/forms", "/history", "/settings"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES)).then(() => self.skipWaiting()));
