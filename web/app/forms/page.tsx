@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { review } from "@/lib/engine";
-import { saveCurrent } from "@/lib/store";
+import { saveCurrent, loadCurrent, saveCompare, savePendingStd } from "@/lib/store";
 import "./forms.css";
 
 const MAX_TEXT = 50000;
@@ -67,6 +67,34 @@ export default function FormsPage() {
   const [step, setStep] = useState("");
   const [cardErr, setCardErr] = useState<{ i: number; msg: string } | null>(null);
   const router = useRouter();
+  /** 검토 결과 화면에서 [표준계약서와 비교]로 들어온 경우: 지금 내 계약서와 비교할 서식을 고르는 중 */
+  const [mine, setMine] = useState<{ title: string; text: string } | null>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("with") !== "current") return;
+    const c = loadCurrent();
+    if (c) setMine({ title: c.title, text: c.text });
+  }, []);
+
+  async function compareForm(f: FormItem, i: number) {
+    if (working !== null) return;
+    setWorking(i);
+    setCardErr(null);
+    setStep("준비하는 중…");
+    try {
+      const text = (await formText(f, setStep)).slice(0, MAX_TEXT);
+      const stdTitle = f.name.slice(0, 80);
+      if (mine) {
+        if (!saveCompare({ mineTitle: mine.title, mineText: mine.text, stdTitle, stdText: text })) throw new Error("폰 저장 공간이 부족해요.");
+        router.push("/compare");
+      } else {
+        if (!savePendingStd({ title: stdTitle, text })) throw new Error("폰 저장 공간이 부족해요.");
+        router.push("/compare/pick");
+      }
+    } catch (e) {
+      setCardErr({ i, msg: (e as Error).message });
+      setWorking(null);
+    }
+  }
 
   async function reviewForm(f: FormItem, i: number) {
     if (working !== null) return;
@@ -117,6 +145,12 @@ export default function FormsPage() {
       <h1>표준계약서 찾기</h1>
       <p className="muted">법제처 국가법령정보의 법령·고시 별표·서식에서 표준계약서를 찾아 받거나, 바로 검토해요.</p>
 
+      {mine && (
+        <div className="notice" role="status">
+          <b>{mine.title}</b>와 비교할 표준계약서를 골라 주세요. 카드의 [이 서식과 비교하기]를 누르면 돼요.
+        </div>
+      )}
+
       {ready === false && (
         <div className="notice warn" style={{ display: "block" }}>법제처 검색이 아직 설정되지 않았어요. 설정이 끝나면 바로 쓸 수 있어요.</div>
       )}
@@ -152,11 +186,18 @@ export default function FormsPage() {
               <h3>{f.name}</h3>
               <p className="muted">{f.law}</p>
               <p className="hint">{[f.org, fmtDate(f.date)].filter(Boolean).join(" · ")}</p>
-              {(f.hwp || f.pdf) && (
-                <button className="btn-review" onClick={() => reviewForm(f, i)} disabled={working !== null} aria-busy={working === i}>
-                  {working === i ? "가져오는 중…" : "이 서식 검토하기"}
+              {(f.hwp || f.pdf) && (mine ? (
+                <button className="btn-review" onClick={() => compareForm(f, i)} disabled={working !== null} aria-busy={working === i}>
+                  {working === i ? "가져오는 중…" : "이 서식과 비교하기"}
                 </button>
-              )}
+              ) : (
+                <div className="review-row">
+                  <button className="btn-review" onClick={() => reviewForm(f, i)} disabled={working !== null} aria-busy={working === i}>
+                    {working === i ? "가져오는 중…" : "이 서식 검토하기"}
+                  </button>
+                  <button className="btn-review ghost" onClick={() => compareForm(f, i)} disabled={working !== null}>내 계약서와 비교</button>
+                </div>
+              ))}
               {working === i && (
                 <div className="ai-loading" role="status"><div className="bar indeterminate"><span /></div><p className="hint">{step}</p></div>
               )}

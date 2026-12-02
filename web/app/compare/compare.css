@@ -1,0 +1,27 @@
+/* ③ 표준계약서와 비교 */
+.stat-btn { text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color 160ms, box-shadow 160ms; }
+.stat-btn.on { border-color: var(--primary); box-shadow: 0 0 0 2px #315ef733; }
+.stat .lv-ok { color: var(--primary); }
+.filter-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; padding-bottom: 2px; }
+.filter-tabs button { flex: none; min-height: var(--tap); padding: 0 14px; border-radius: 20px; background: #edf0f6; color: #5b6779; font-size: 13px; font-weight: 700; }
+.filter-tabs button[aria-selected="true"] { background: var(--primary-soft); color: var(--primary); }
+.cmp-who { font-size: 13px; line-height: 20px; color: var(--muted); margin-top: 4px; }
+.cmp-who b { color: var(--ink); font-weight: 700; }
+.cmp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 16px; margin-bottom: 10px; }
+.cmp-card .chips-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.cmp-row { display: grid; grid-template-columns: 64px 1fr; gap: 6px; align-items: baseline; font-size: 14px; line-height: 21px; }
+.cmp-row + .cmp-row { margin-top: 4px; }
+.cmp-row .tag { font-size: 11px; font-weight: 800; color: var(--muted); }
+.cmp-row .tag.std { color: var(--primary); }
+.cmp-row .name { font-weight: 700; word-break: keep-all; }
+.cmp-hint { font-size: 12.5px; line-height: 19px; color: var(--muted); margin-top: 8px; }
+.cmp-toggle { min-height: var(--tap); margin-top: 8px; padding: 0 12px; border-radius: 11px; background: #edf0f6; color: #42506a; font-size: 13px; font-weight: 700; }
+.cmp-texts { display: grid; gap: 8px; margin-top: 10px; }
+.cmp-text { border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 20px; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+.cmp-text.mine { background: #f4f6fa; border: 1px solid var(--line); }
+.cmp-text.std { background: var(--primary-soft); border: 1px solid #315ef726; }
+.cmp-text .label { display: block; font-size: 11px; font-weight: 800; margin-bottom: 4px; color: var(--muted); }
+.cmp-text.std .label { color: var(--primary); }
+@media (min-width: 600px) { .cmp-texts.pair { grid-template-columns: 1fr 1fr; } }
+.pick-item { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 16px; margin-bottom: 10px; min-height: var(--tap); font: inherit; color: inherit; }
+.pick-item h3 { font-size: 15px; line-height: 22px; margin: 0 0 2px; }

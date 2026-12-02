@@ -71,3 +71,13 @@ export const patchCurrent = (patch: Partial<CurrentReview>): CurrentReview | nul
   if (n.historyId) updateHistory(n.historyId, { side: n.side, aiAgreed: n.aiAgreed, ai: n.ai, checked: n.checked });
   return n;
 };
+
+/* ③ 표준계약서 비교 — 이번 탭에서만 (sessionStorage) */
+const COMPARE = "cc.compare.v1";
+const PENDING_STD = "cc.pendingStd.v1";
+export interface CompareSet { mineTitle: string; mineText: string; stdTitle: string; stdText: string; createdAt: number }
+export const saveCompare = (c: Omit<CompareSet, "createdAt">) => set(ss(), COMPARE, { ...c, createdAt: Date.now() });
+export const loadCompare = () => get<CompareSet>(ss(), COMPARE);
+/** 양식 카드에서 [내 계약서와 비교]를 눌렀을 때, 내 계약서를 고르기 전까지 표준계약서를 잠시 보관 */
+export const savePendingStd = (s: { title: string; text: string }) => set(ss(), PENDING_STD, s);
+export const loadPendingStd = () => get<{ title: string; text: string }>(ss(), PENDING_STD);

@@ -225,6 +225,7 @@ export default function ResultPage() {
       </div>
 
       <Link href="/review/report" className="btn-primary">보고서 만들기 (PDF·메일·공유)</Link>
+      {!c.title.startsWith("[표준]") && <Link href="/forms?with=current" className="btn-primary btn-secondary" style={{ marginTop: 10 }}>표준계약서와 비교</Link>}
       <Link href="/review" className="btn-primary btn-secondary" style={{ marginTop: 10 }}>글 고치고 다시 검토하기</Link>
 
       {toast && <div className="toast" role="status">{toast}</div>}

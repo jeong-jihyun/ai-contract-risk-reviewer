@@ -22,3 +22,6 @@
 .btn-review { width: 100%; min-height: var(--tap); margin-top: 10px; border-radius: 13px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 800; }
 .btn-review:disabled { opacity: .55; }
 .form-card .ai-loading { margin-top: 10px; }
+.review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.review-row .btn-review { margin-top: 0; }
+.btn-review.ghost { background: var(--primary-soft); color: var(--primary); }
