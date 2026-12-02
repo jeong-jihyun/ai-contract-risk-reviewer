@@ -99,7 +99,7 @@ export default function FormsPage() {
               <div className="tool-row" style={{ marginTop: 8 }}>
                 {f.hwp && <a className="btn-small" href={f.hwp} target="_blank" rel="noopener noreferrer">한글(HWP) 받기</a>}
                 {f.pdf && <a className="btn-small" href={f.pdf} target="_blank" rel="noopener noreferrer">PDF 받기</a>}
-                {f.view && <a className="btn-small ghost" href={f.view} target="_blank" rel="noopener noreferrer">법제처에서 보기</a>}
+                {f.view && <a className="btn-small ghost" href={f.view} target="_blank" rel="noopener" referrerPolicy="origin">법제처에서 보기</a>}
               </div>
             </div>
           ))}

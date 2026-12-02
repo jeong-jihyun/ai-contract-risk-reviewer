@@ -55,7 +55,8 @@ function cleanLink(u: string): string | undefined {
   const abs = u.startsWith("http") ? u : BASE + (u.startsWith("/") ? "" : "/") + u;
   try {
     const url = new URL(abs.replace(/^http:/, "https:"));
-    url.searchParams.delete("OC");
+    // 내려받기(/LSW/) 링크에는 아이디가 필요 없고, 본문 보기(/DRF/) 링크는 아이디가 있어야 열림
+    if (!url.pathname.startsWith("/DRF/")) url.searchParams.delete("OC");
     return url.toString();
   } catch {
     return undefined;
