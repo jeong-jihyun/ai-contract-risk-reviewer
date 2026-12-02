@@ -1,0 +1,17 @@
+/* 조항 상세 (6단계) */
+.detail-nav { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); margin-bottom: 6px; }
+.detail-nav .back { color: var(--primary); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; min-height: var(--tap); }
+.clause-text { white-space: pre-wrap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px; font-size: 15px; line-height: 26px; }
+.clause-text mark { background: #ffe3e1; color: #8f2b2b; border-radius: 4px; padding: 1px 2px; font-weight: 700; }
+.explain p, .ask p, .suggest p:first-child { font-size: 15px; line-height: 24px; }
+.ask { border-color: #c9d6fb; background: #f6f8ff; }
+.suggest { border-style: dashed; }
+.check-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; margin: 20px 0 8px; padding: 0 16px; border-radius: var(--r-btn); background: var(--surface); border: 1.5px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink); transition: border-color 160ms, background 160ms; }
+.check-btn .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #b8c2d3; display: grid; place-items: center; color: #fff; font-size: 14px; flex: none; }
+.check-btn.on { border-color: var(--success); background: #eef8f4; }
+.check-btn.on .box { background: var(--success); border-color: var(--success); }
+.toggle-all { width: 100%; min-height: var(--tap); color: var(--primary); font-weight: 700; font-size: 14px; }
+.full-text { white-space: pre-wrap; max-height: 360px; overflow: auto; background: #f0f2f6; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 21px; color: #6b7789; }
+.full-text .here { color: var(--ink); background: #fff7d6; border-radius: 4px; }
+.pager { display: flex; justify-content: space-between; margin: 18px 0 4px; }
+.pager .btn-small { min-width: 96px; justify-content: center; }

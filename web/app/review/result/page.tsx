@@ -48,18 +48,20 @@ function Progress({ cur, onDone }: { cur: CurrentReview; onDone: () => void }) {
 }
 
 /* ---------- 결과 카드 ---------- */
-function FindingCard({ f }: { f: Finding }) {
+function FindingCard({ f, idx, done }: { f: Finding; idx: number; done: boolean }) {
   const { cls, Icon } = LV[f.level];
   return (
+    <Link href={`/review/finding?i=${idx}`} className="finding-link" aria-label={`${f.clause} ${f.title} 자세히 보기`}>
     <div className="finding">
       <div className="finding-top">
-        <span className={`chip chip-${cls}`}><Icon /> {f.level}</span>
+        <span><span className={`chip chip-${cls}`}><Icon /> {f.level}</span>{done && <span className="done-mark">✓ 확인함</span>}</span>
         <span className="clause-no">{f.clause}</span>
       </div>
       <h3>{f.title}</h3>
       {f.snippet && <p className="snippet">“{f.snippet}”</p>}
       <p className="why">{f.why}</p>
     </div>
+    </Link>
   );
 }
 
@@ -177,7 +179,7 @@ export default function ResultPage() {
 
           {view === "level"
             ? findings.length
-              ? findings.map((f, i) => <FindingCard key={i} f={f} />)
+              ? findings.map((f, i) => <FindingCard key={i} f={f} idx={r.findings.indexOf(f)} done={!!c.checked?.includes(r.findings.indexOf(f))} />)
               : <p className="empty">이 수준에서 찾은 문구가 없어요.</p>
             : r.clauses.map((cl, ci) => {
                 const fs = findings.filter((f) => f.clause === cl.no);
@@ -185,7 +187,7 @@ export default function ResultPage() {
                 return (
                   <div className="clause-group" key={ci}>
                     <p className="clause-head">{cl.title || cl.no}</p>
-                    {fs.length ? fs.map((f, i) => <FindingCard key={i} f={f} />) : <p className="none">규칙에 걸린 문구가 없어요.</p>}
+                    {fs.length ? fs.map((f, i) => <FindingCard key={i} f={f} idx={r.findings.indexOf(f)} done={!!c.checked?.includes(r.findings.indexOf(f))} />) : <p className="none">규칙에 걸린 문구가 없어요.</p>}
                   </div>
                 );
               })}

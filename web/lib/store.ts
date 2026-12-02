@@ -5,7 +5,7 @@ const DRAFT = "cc.draft.v1";
 const CURRENT = "cc.current.v1";
 
 export interface Draft { title: string; text: string; savedAt: number }
-export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean }
+export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean; checked?: number[] }
 
 function get<T>(store: Storage | undefined, key: string): T | null {
   try {
@@ -39,3 +39,13 @@ export const saveCurrent = (c: CurrentReview) => {
 };
 /** 분석 진행 화면을 한 번 보여 줬다고 표시 (뒤로 가기로 돌아와도 다시 안 나오게) */
 export const markShown = () => { const c = loadCurrent(); if (c) saveCurrent({ ...c, shown: true }); };
+/** 상세 화면에서 '확인함'으로 표시한 항목 번호 (findings 순서) */
+export const toggleChecked = (i: number): number[] => {
+  const c = loadCurrent();
+  if (!c) return [];
+  const s = new Set(c.checked || []);
+  if (s.has(i)) s.delete(i); else s.add(i);
+  const checked = [...s].sort((a, b) => a - b);
+  saveCurrent({ ...c, shown: true, checked });
+  return checked;
+};

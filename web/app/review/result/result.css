@@ -36,3 +36,9 @@
 .questions li { counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 44px; position: relative; font-size: 14px; line-height: 22px; }
 .questions li::before { content: counter(q); position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
 .q-from { display: block; font-size: 12px; color: var(--muted); font-weight: 700; }
+
+/* 결과 카드 → 상세 (6단계) */
+.finding-link { display: block; position: relative; }
+.finding-link .finding { padding-right: 36px; }
+.finding-link::after { content: "›"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 24px; color: #b0b9c8; }
+.done-mark { font-size: 12px; font-weight: 700; color: var(--success); margin-left: 6px; }
