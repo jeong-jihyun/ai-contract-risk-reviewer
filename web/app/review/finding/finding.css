@@ -11,7 +11,7 @@
 .check-btn.on { border-color: var(--success); background: #eef8f4; }
 .check-btn.on .box { background: var(--success); border-color: var(--success); }
 .toggle-all { width: 100%; min-height: var(--tap); color: var(--primary); font-weight: 700; font-size: 14px; }
-.full-text { white-space: pre-wrap; max-height: 360px; overflow: auto; background: #f0f2f6; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 21px; color: #6b7789; }
+.full-text { white-space: pre-wrap; max-height: 360px; overflow: auto; background: #f0f2f6; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 21px; color: #5f6b7d; }
 .full-text .here { color: var(--ink); background: #fff7d6; border-radius: 4px; }
 .pager { display: flex; justify-content: space-between; margin: 18px 0 4px; }
 .pager .btn-small { min-width: 96px; justify-content: center; }

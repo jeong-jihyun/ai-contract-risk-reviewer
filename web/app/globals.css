@@ -4,16 +4,16 @@
   --primary-press: #244bd1;
   --primary-soft: #edf2ff;
   --ink: #17243a;
-  --muted: #718096;
+  --muted: #5f6b7d; /* 디자인 시스템 #718096 → WCAG AA 4.5 대비 맞춤 (10단계) */
   --canvas: #f5f7fb;
   --surface: #ffffff;
   --line: #e7ebf2;
   --high: #c94b4b;
   --high-soft: #fff0ef;
   --medium: #d18a24;
-  --medium-text: #a66a0c;
+  --medium-text: #8a5a0a;
   --medium-soft: #fff5e5;
-  --info: #4a78b8;
+  --info: #3f6aa8;
   --info-soft: #edf4ff;
   --success: #26856a; /* 완료 상태 전용 — '안전' 의미로 쓰지 않음 */
   --navy: #1d3156;
@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; justify-content: space-between;
   background: #f5f7fbee; backdrop-filter: blur(12px);
 }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 19px; letter-spacing: -0.6px; }
+.brand { display: flex; align-items: center; min-height: var(--tap); gap: 9px; font-weight: 800; font-size: 19px; letter-spacing: -0.6px; }
 .logo { width: 34px; height: 34px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 800; }
 main { padding: 4px var(--pad-x) 24px; }
 
@@ -115,7 +115,7 @@ p { margin: 0; }
 .empty-card { display: flex; gap: 14px; align-items: center; }
 .doc-icon { flex: none; width: 46px; height: 50px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; }
 
-.disclaimer { font-size: 12px; line-height: 19px; color: #6b7789; background: #eef0f5; padding: 14px; border-radius: 14px; margin: 22px 0 6px; }
+.disclaimer { font-size: 12px; line-height: 19px; color: #5f6b7d; background: #eef0f5; padding: 14px; border-radius: 14px; margin: 22px 0 6px; }
 .disclaimer strong { color: var(--high); display: block; margin-bottom: 2px; font-size: 13px; }
 
 .placeholder { text-align: center; padding: 48px 16px; }
@@ -134,7 +134,7 @@ p { margin: 0; }
 }
 .nav a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  min-height: var(--tap); color: #8994a7; font-size: 11px; font-weight: 600; border-radius: 12px;
+  min-height: var(--tap); color: #5f6b7d; font-size: 11px; font-weight: 600; border-radius: 12px;
   transition: color 180ms;
 }
 .nav a[aria-current="page"] { color: var(--primary); font-weight: 700; }

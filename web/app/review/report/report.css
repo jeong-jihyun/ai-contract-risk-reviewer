@@ -1,6 +1,6 @@
 /* 보고서 (9단계) — 화면과 A4 인쇄 공용 */
 .detail-nav-r { min-height: var(--tap); display: flex; align-items: center; }
-.detail-nav-r .back { color: var(--primary); font-weight: 700; font-size: 14px; }
+.detail-nav-r .back { color: var(--primary); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; min-height: var(--tap); }
 .report-actions { margin-bottom: 16px; }
 .mail-box { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .notice.warn-soft { background: var(--medium-soft); color: #6b4a12; margin: 10px 0 8px; }
@@ -20,7 +20,7 @@
 .rp-rewrite { border: 1px dashed #c9d6fb; border-radius: 8px; padding: 4px 8px; }
 .rp-done { color: var(--success); font-size: 12px; }
 .rp-none, .rp-missing { font-size: 13px; padding: 10px 0; border-top: 1px solid #e7ebf2; }
-.rp-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e7ebf2; font-size: 11px; line-height: 17px; color: #6b7789; }
+.rp-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e7ebf2; font-size: 11px; line-height: 17px; color: #5f6b7d; }
 
 @media print {
   @page { size: A4; margin: 14mm 12mm; }

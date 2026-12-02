@@ -1,6 +1,6 @@
 /* 검토 기록 (7단계) */
 .filter-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; padding-bottom: 2px; }
-.filter-tabs button { flex: none; min-height: 36px; padding: 0 13px; border-radius: 20px; background: #edf0f6; color: #68758b; font-size: 13px; font-weight: 700; }
+.filter-tabs button { flex: none; min-height: var(--tap); padding: 0 14px; border-radius: 20px; background: #edf0f6; color: #5b6779; font-size: 13px; font-weight: 700; }
 .filter-tabs button[aria-selected="true"] { background: var(--primary-soft); color: var(--primary); }
 .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
 
