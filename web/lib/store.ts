@@ -81,3 +81,9 @@ export const loadCompare = () => get<CompareSet>(ss(), COMPARE);
 /** 양식 카드에서 [내 계약서와 비교]를 눌렀을 때, 내 계약서를 고르기 전까지 표준계약서를 잠시 보관 */
 export const savePendingStd = (s: { title: string; text: string }) => set(ss(), PENDING_STD, s);
 export const loadPendingStd = () => get<{ title: string; text: string }>(ss(), PENDING_STD);
+
+/* 표준 서식 빈칸 채우기 — 다시 열어도 이어서 쓰도록 폰(localStorage)에 하나만 보관 */
+const FILL = "cc.fill.v1";
+export interface FillDoc { title: string; text: string; values: Record<number, string>; checks: Record<number, boolean>; updatedAt: number }
+export const saveFill = (f: Omit<FillDoc, "updatedAt">) => set(ls(), FILL, { ...f, updatedAt: Date.now() });
+export const loadFill = () => get<FillDoc>(ls(), FILL);

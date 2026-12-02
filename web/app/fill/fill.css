@@ -1,0 +1,15 @@
+/* 빈칸 채워 쓰기 */
+.fill-top { position: sticky; top: 66px; z-index: 4; background: #f5f7fbee; backdrop-filter: blur(10px); padding: 10px 0; margin: 10px 0 4px; display: flex; align-items: center; gap: 10px; }
+@media (min-width: 700px) { .fill-top { top: 0; } }
+.fill-top .prog { flex: 1; min-width: 0; }
+.fill-top .prog p { font-size: 13px; font-weight: 700; margin: 0 0 5px; }
+.fill-top .bar { height: 8px; border-radius: 8px; background: #e3e8f2; overflow: hidden; }
+.fill-top .bar span { display: block; height: 100%; background: var(--primary); border-radius: 8px; transition: width 200ms; }
+.fill-doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 16px; font-size: 14.5px; line-height: 2.05; white-space: pre-wrap; word-break: break-word; }
+.fill-doc input { font: inherit; font-size: 14px; line-height: 1.4; min-height: 34px; padding: 2px 8px; margin: 2px 2px; border: 0; border-bottom: 2px solid var(--primary); border-radius: 6px 6px 0 0; background: var(--primary-soft); color: var(--ink); vertical-align: baseline; max-width: 100%; }
+.fill-doc input:focus { outline: none; background: #dfe7ff; }
+.fill-doc input.done { background: #eef7f3; border-bottom-color: var(--success); }
+.fill-doc input::placeholder { color: #7d8aa3; font-size: 12px; }
+.fill-doc .box { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: 0 1px; vertical-align: middle; border-radius: 8px; font-size: 18px; color: var(--primary); background: var(--primary-soft); }
+.fill-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.fill-actions .btn-primary { margin: 0; }

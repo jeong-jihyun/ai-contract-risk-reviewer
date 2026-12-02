@@ -1,0 +1,3 @@
+skeleton.hwpx — python-hwpx 7.0.3 (https://pypi.org/project/python-hwpx/) 의 hwpx/data/Skeleton.hwpx
+Copyright 2025-2026 airmang. Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+ClearClause는 이 빈 문서 틀의 본문(Contents/section0.xml)과 미리보기 글(Preview/PrvText.txt)만 바꿔 .hwpx 파일을 만듭니다.

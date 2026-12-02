@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { review } from "@/lib/engine";
-import { saveCurrent, loadCurrent, saveCompare, savePendingStd } from "@/lib/store";
+import { saveCurrent, loadCurrent, saveCompare, savePendingStd, saveFill } from "@/lib/store";
 import "./forms.css";
 
 const MAX_TEXT = 50000;
@@ -86,6 +86,21 @@ export default function FormsPage() {
     if (c) setMine({ title: c.title, text: c.text });
   }, []);
 
+  async function fillForm(f: FormItem, i: number) {
+    if (working !== null) return;
+    setWorking(i);
+    setCardErr(null);
+    setStep("준비하는 중…");
+    try {
+      const text = (await formText(f, setStep)).slice(0, MAX_TEXT);
+      if (!saveFill({ title: f.name.slice(0, 80), text, values: {}, checks: {} })) throw new Error("폰 저장 공간이 부족해요.");
+      router.push("/fill");
+    } catch (e) {
+      setCardErr({ i, msg: (e as Error).message });
+      setWorking(null);
+    }
+  }
+
   async function compareForm(f: FormItem, i: number) {
     if (working !== null) return;
     setWorking(i);
@@ -154,7 +169,7 @@ export default function FormsPage() {
     <>
       <div className="eyebrow">Standard forms</div>
       <h1>표준계약서 찾기</h1>
-      <p className="muted">법제처 국가법령정보의 법령·고시 별표·서식에서 표준계약서를 찾아 받거나, 바로 검토해요.</p>
+      <p className="muted">법제처 국가법령정보의 법령·고시 별표·서식에서 표준계약서를 찾아 빈칸을 채워 쓰거나, 바로 검토해요.</p>
 
       {mine && (
         <div className="notice" role="status">
@@ -211,11 +226,12 @@ export default function FormsPage() {
                   {working === i ? "가져오는 중…" : "이 서식과 비교하기"}
                 </button>
               ) : (
-                <div className="review-row">
-                  <button className="btn-review" onClick={() => reviewForm(f, i)} disabled={working !== null} aria-busy={working === i}>
-                    {working === i ? "가져오는 중…" : "이 서식 검토하기"}
+                <div className="review-row three">
+                  <button className="btn-review" onClick={() => fillForm(f, i)} disabled={working !== null} aria-busy={working === i}>
+                    {working === i ? "가져오는 중…" : "채워 쓰기"}
                   </button>
-                  <button className="btn-review ghost" onClick={() => compareForm(f, i)} disabled={working !== null}>내 계약서와 비교</button>
+                  <button className="btn-review ghost" onClick={() => reviewForm(f, i)} disabled={working !== null}>검토하기</button>
+                  <button className="btn-review ghost" onClick={() => compareForm(f, i)} disabled={working !== null}>내 것과 비교</button>
                 </div>
               ))}
               {working === i && (

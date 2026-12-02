@@ -30,3 +30,5 @@
 .cat-grid button span { font-size: 11px; font-weight: 600; color: var(--muted); }
 .cat-grid button.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 @media (min-width: 1000px) { .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.review-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.review-row.three .btn-review { font-size: 13px; padding: 0 4px; }
