@@ -43,6 +43,7 @@ export async function POST(req: Request) {
     generationConfig: { temperature: 0 },
   });
 
+  let lastStatus = 0;
   for (const model of MODELS) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
       body,
     }).catch(() => null);
     if (!r) return json(502, { code: "UPSTREAM", message: "AI 서버에 연결하지 못했어요." });
-    if (r.status === 404) continue; // 모델 이름이 바뀐 경우 다음 모델
+    if (r.status === 404 || r.status >= 500) { lastStatus = r.status; continue; } // 없는 모델·일시 과부하(503)면 다음 모델 // 모델 이름이 바뀐 경우 다음 모델
     if (r.status === 429) return json(429, { code: "QUOTA", message: "오늘 무료 사용량을 다 썼어요. 내일 다시 시도해 주세요." });
     if (!r.ok) return json(502, { code: "UPSTREAM", message: `AI가 읽지 못했어요. (${r.status})` });
     const out = await r.json();
@@ -58,6 +59,7 @@ export async function POST(req: Request) {
     if (!text) return json(422, { code: "EMPTY", message: "사진에서 글자를 찾지 못했어요." });
     return json(200, { text, model });
   }
+  if (lastStatus >= 500) return json(503, { code: "BUSY", message: "AI 서버가 잠시 바빠요. 잠시 후 다시 시도해 주세요." });
   return json(502, { code: "NO_MODEL", message: "사용할 수 있는 AI 모델을 찾지 못했어요." });
 }
 
