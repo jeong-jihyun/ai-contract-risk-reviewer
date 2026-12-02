@@ -1,0 +1,150 @@
+/* ClearClause 디자인 토큰 — docs/PRJ-0038_디자인-시스템_v1.0.docx 기준 */
+:root {
+  --primary: #315ef7;
+  --primary-press: #244bd1;
+  --primary-soft: #edf2ff;
+  --ink: #17243a;
+  --muted: #718096;
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --line: #e7ebf2;
+  --high: #c94b4b;
+  --high-soft: #fff0ef;
+  --medium: #d18a24;
+  --medium-text: #a66a0c;
+  --medium-soft: #fff5e5;
+  --info: #4a78b8;
+  --info-soft: #edf4ff;
+  --success: #26856a; /* 완료 상태 전용 — '안전' 의미로 쓰지 않음 */
+  --navy: #1d3156;
+
+  --r-card: 18px;
+  --r-btn: 14px;
+  --pad-x: 20px;
+  --nav-h: 76px;
+  --tap: 44px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #e9edf4;
+  color: var(--ink);
+  font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #315ef766; outline-offset: 2px; border-radius: 8px; }
+
+/* 앱 틀 */
+.app {
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--canvas);
+  position: relative;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+  box-shadow: 0 0 40px #1c2d4818;
+}
+.appbar {
+  position: sticky; top: 0; z-index: 5;
+  padding: calc(12px + env(safe-area-inset-top)) 22px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #f5f7fbee; backdrop-filter: blur(12px);
+}
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 19px; letter-spacing: -0.6px; }
+.logo { width: 34px; height: 34px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 800; }
+main { padding: 4px var(--pad-x) 24px; }
+
+/* 글자 */
+.eyebrow { font-size: 11px; line-height: 16px; letter-spacing: 1.3px; color: var(--primary); font-weight: 800; text-transform: uppercase; }
+h1 { font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.8px; margin: 8px 0 7px; }
+h2 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.4px; margin: 0; }
+.muted { color: var(--muted); font-size: 13px; line-height: 20px; }
+p { margin: 0; }
+
+/* 히어로 */
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--primary));
+  color: #fff; border-radius: 23px; padding: 22px; margin: 18px 0 8px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; width: 150px; height: 150px; right: -44px; top: -35px;
+  border: 1px solid #ffffff2c; border-radius: 50%;
+  box-shadow: 0 0 0 20px #ffffff0b, 0 0 0 40px #ffffff08;
+}
+.hero .eyebrow { color: #c9d7ff; }
+.hero h2 { font-size: 22px; line-height: 30px; margin: 10px 0 8px; font-weight: 700; }
+.hero p { color: #d8e1ff; font-size: 13px; line-height: 20px; margin: 0 0 18px; max-width: 260px; }
+
+/* 버튼 */
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 54px; border-radius: var(--r-btn);
+  background: var(--primary); color: #fff; font-weight: 700; font-size: 16px;
+  box-shadow: 0 7px 16px #315ef72b; transition: transform 160ms, background 160ms;
+}
+.btn-primary:active { transform: scale(0.98); background: var(--primary-press); }
+.hero .btn-primary { background: #fff; color: var(--primary-press); box-shadow: none; position: relative; z-index: 1; }
+.btn-small {
+  min-height: var(--tap); padding: 0 12px; border-radius: 10px;
+  background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center;
+}
+
+/* 카드·섹션 */
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 12px; min-height: var(--tap); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px; margin-bottom: 11px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 12px; min-width: 0; }
+.stat .lv { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
+.stat b { display: block; font-size: 24px; line-height: 30px; margin: 6px 0 2px; }
+.stat .sub { font-size: 11px; color: var(--muted); line-height: 16px; }
+.lv-high { color: var(--high); }
+.lv-medium { color: var(--medium-text); }
+.lv-info { color: var(--info); }
+.stat b.lv-medium { color: var(--medium); }
+
+.empty-card { display: flex; gap: 14px; align-items: center; }
+.doc-icon { flex: none; width: 46px; height: 50px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; }
+
+.disclaimer { font-size: 12px; line-height: 19px; color: #6b7789; background: #eef0f5; padding: 14px; border-radius: 14px; margin: 22px 0 6px; }
+.disclaimer strong { color: var(--high); display: block; margin-bottom: 2px; font-size: 13px; }
+
+.placeholder { text-align: center; padding: 48px 16px; }
+.placeholder .doc-icon { margin: 0 auto 14px; }
+.stage-tag { display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 20px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; }
+
+/* 하단 탭 */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: min(440px, 100%);
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: #ffffffed; backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(4, 1fr); z-index: 10;
+}
+.nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: var(--tap); color: #8994a7; font-size: 11px; font-weight: 600; border-radius: 12px;
+  transition: color 180ms;
+}
+.nav a[aria-current="page"] { color: var(--primary); font-weight: 700; }
+.nav a[aria-current="page"] svg { stroke-width: 2.2; }
+
+@media (min-width: 600px) {
+  body { padding: 24px 0; }
+  .app { border-radius: 30px; overflow: hidden; min-height: 860px; }
+  .nav { bottom: 24px; border-radius: 0 0 30px 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

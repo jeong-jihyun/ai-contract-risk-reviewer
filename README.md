@@ -2,6 +2,11 @@
 
 계약서 텍스트를 조항(제N조)으로 나눠, 자동 갱신·일방적 해지·높은 위약금·무제한 책임·저작권 귀속·기간 없는 비밀유지·늦은 대금 지급 등 주의할 문구를 찾아 쉬운 말과 '물어볼 것'으로 알려 주는 명령줄 도구입니다. **법률 자문이 아닙니다.**
 
+## 모바일 웹앱 ClearClause (진행 중, 10단계)
+- 주소: https://ai-contract-risk-reviewer.vercel.app
+- 코드: `web/` (Next.js). 계약서 검토는 폰 브라우저 안에서만 하고 서버로 보내지 않습니다.
+- 진행: 1단계 뼈대·디자인 토큰·하단 탭·홈 화면 완료
+
 ## 쓰는 법
 ```
 python -m contractrev sample/contract.txt --out review.md
