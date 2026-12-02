@@ -146,16 +146,16 @@ export default function ComparePage() {
             ))}
           </div>
 
-          {tab === "pairs" && (cmp.pairs.length ? cmp.pairs.map((p, i) => <PairCard key={i} p={p} />) : <p className="empty">짝이 맞는 조항을 찾지 못했어요. 종류가 다른 계약서일 수 있어요.</p>)}
+          {tab === "pairs" && (cmp.pairs.length ? <div className="grid-2">{cmp.pairs.map((p, i) => <PairCard key={i} p={p} />)}</div> : <p className="empty">짝이 맞는 조항을 찾지 못했어요. 종류가 다른 계약서일 수 있어요.</p>)}
           {tab === "onlyStd" && (
             cmp.onlyStd.length ? (
               <>
-                {cmp.onlyStd.map((s, i) => <StdCard key={i} s={s} />)}
+                <div className="grid-2">{cmp.onlyStd.map((s, i) => <StdCard key={i} s={s} />)}</div>
                 <button className="btn-primary btn-secondary" onClick={copyQuestions}>상대방에게 물어볼 질문 복사</button>
               </>
             ) : <p className="empty">표준계약서에만 있는 조항이 없어요.</p>
           )}
-          {tab === "onlyMine" && (cmp.onlyMine.length ? cmp.onlyMine.map((m, i) => <MineCard key={i} m={m} />) : <p className="empty">내 계약서에만 있는 조항이 없어요.</p>)}
+          {tab === "onlyMine" && (cmp.onlyMine.length ? <div className="grid-2">{cmp.onlyMine.map((m, i) => <MineCard key={i} m={m} />)}</div> : <p className="empty">내 계약서에만 있는 조항이 없어요.</p>)}
         </>
       )}
 

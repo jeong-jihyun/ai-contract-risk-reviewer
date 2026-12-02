@@ -160,6 +160,8 @@ export default function ResultPage() {
           : "현재 규칙에서 발견된 항목이 없어요. 안전하다는 뜻은 아니며, 규칙에 없는 위험이 있을 수 있어요."}
       </div>
 
+      <div className="wide-split">
+      <div className="col-main">
       {total > 0 && (
         <>
           <div className="section-head">
@@ -194,6 +196,9 @@ export default function ResultPage() {
         </>
       )}
 
+      {total === 0 && <p className="empty wide-only">주의 문구가 없어요.</p>}
+      </div>
+      <aside className="col-side">
       {r.missing.length > 0 && (
         <>
           <div className="section-head"><h2>빠진 것처럼 보이는 내용</h2></div>
@@ -218,6 +223,9 @@ export default function ResultPage() {
           </ol>
         </>
       )}
+
+      </aside>
+      </div>
 
       <div className="disclaimer" role="note">
         <strong>법률 자문 아님 · 전문가 확인 필요</strong>

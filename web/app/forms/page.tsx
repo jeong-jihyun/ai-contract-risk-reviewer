@@ -180,6 +180,7 @@ export default function FormsPage() {
           </div>
           {total > items.length && <p className="hint" style={{ margin: "-6px 2px 10px" }}>전체 {total}건 중 앞부분이에요. 더 자세한 이름으로 찾아보세요.</p>}
           {shown.length === 0 && <p className="empty">찾은 양식이 없어요. 다른 낱말로 찾거나 '계약서만'을 꺼 보세요.</p>}
+          <div className="grid-2">
           {shown.map((f, i) => (
             <div className="form-card" key={i}>
               <span className={`src ${f.source === "법령" ? "law" : "adm"}`}>{f.source}{f.kind ? ` · ${f.kind}` : ""}</span>
@@ -209,6 +210,7 @@ export default function FormsPage() {
               </div>
             </div>
           ))}
+          </div>
         </>
       )}
 

@@ -71,7 +71,7 @@ export default function HistoryPage() {
             ))}
           </div>
           <p className="hint" style={{ margin: "0 2px 10px" }}>{shown.length}건 · 저장 공간 약 {historySizeKB()}KB</p>
-          {shown.length ? shown.map((h) => <HistoryCard key={h.id} h={h} onOpen={() => open(h)} onDelete={() => del(h)} />)
+          {shown.length ? <div className="grid-2">{shown.map((h) => <HistoryCard key={h.id} h={h} onOpen={() => open(h)} onDelete={() => del(h)} />)}</div>
             : <p className="empty">조건에 맞는 기록이 없어요.</p>}
         </>
       )}

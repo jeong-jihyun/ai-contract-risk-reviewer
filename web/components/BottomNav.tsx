@@ -15,12 +15,15 @@ export default function BottomNav() {
   const path = usePathname();
   return (
     <nav className="nav" aria-label="주요 메뉴">
+      <Link href="/" className="nav-brand brand" aria-label="ClearClause 홈" tabIndex={-1}>
+        <span className="logo" aria-hidden>C</span> ClearClause
+      </Link>
       {TABS.map(({ href, label, Icon }) => {
         const active = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}>
             <Icon />
-            {label}
+            <span>{label}</span>
           </Link>
         );
       })}

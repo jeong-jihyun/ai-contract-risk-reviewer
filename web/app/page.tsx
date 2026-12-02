@@ -30,6 +30,8 @@ export default function Home() {
         </Link>
       </section>
 
+      <div className="wide-split home-split">
+      <div className="col-main">
       <div className="section-head">
         <h2>검토 현황</h2>
         <span className="muted">{recent[0] ? "가장 최근 검토 기준" : "최근 활동"}</span>
@@ -52,6 +54,8 @@ export default function Home() {
         </div>
       </div>
 
+      </div>
+      <div className="col-side">
       <div className="section-head">
         <h2>최근 검토</h2>
         <Link href="/history" className="btn-small">전체 보기</Link>
@@ -69,6 +73,9 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      </div>
+      </div>
 
       <div className="disclaimer" role="note">
         <strong>이 서비스는 법률 자문이 아닙니다.</strong>
