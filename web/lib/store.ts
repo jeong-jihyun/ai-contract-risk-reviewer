@@ -5,7 +5,7 @@ const DRAFT = "cc.draft.v1";
 const CURRENT = "cc.current.v1";
 
 export interface Draft { title: string; text: string; savedAt: number }
-export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number }
+export interface CurrentReview { title: string; text: string; result: ReviewResult; createdAt: number; shown?: boolean }
 
 function get<T>(store: Storage | undefined, key: string): T | null {
   try {
@@ -32,4 +32,10 @@ export const clearDraft = () => { try { ls()?.removeItem(DRAFT); } catch { /* �
 
 /** 방금 검토한 결과 (결과 화면으로 넘길 때만 사용, 탭을 닫으면 사라짐) */
 export const loadCurrent = () => get<CurrentReview>(ss(), CURRENT);
-export const saveCurrent = (c: CurrentReview) => set(ss(), CURRENT, c);
+/** 검토 결과를 저장하면서 쓰던 글도 바로 저장 (0.5초 자동 저장을 기다리지 않아도 돌아와서 고칠 수 있게) */
+export const saveCurrent = (c: CurrentReview) => {
+  if (!c.shown) saveDraft({ title: c.title, text: c.text });
+  return set(ss(), CURRENT, c);
+};
+/** 분석 진행 화면을 한 번 보여 줬다고 표시 (뒤로 가기로 돌아와도 다시 안 나오게) */
+export const markShown = () => { const c = loadCurrent(); if (c) saveCurrent({ ...c, shown: true }); };

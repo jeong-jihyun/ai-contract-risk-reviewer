@@ -5,7 +5,7 @@
 ## 모바일 웹앱 ClearClause (진행 중, 10단계)
 - 주소: https://ai-contract-risk-reviewer.vercel.app
 - 코드: `web/` (Next.js). 계약서 검토는 폰 브라우저 안에서만 하고 서버로 보내지 않습니다.
-- 진행: 1단계 뼈대·디자인 토큰·하단 탭·홈 화면 완료 · 2단계 규칙 엔진 JS 이식(`web/lib/engine.ts`, Python과 일치 시험 `cd web && npm run parity`) 완료 · 3단계 검토 입력 화면(붙여넣기·샘플·조항 미리 보기·개인정보 가리기·폰 임시 저장) 완료 · 4단계 PDF·사진·DOCX·TXT에서 글자 꺼내기(폰 안 OCR, 동의 시 Gemini 다시 읽기) 완료
+- 진행: 1단계 뼈대·디자인 토큰·하단 탭·홈 화면 완료 · 2단계 규칙 엔진 JS 이식(`web/lib/engine.ts`, Python과 일치 시험 `cd web && npm run parity`) 완료 · 3단계 검토 입력 화면(붙여넣기·샘플·조항 미리 보기·개인정보 가리기·폰 임시 저장) 완료 · 4단계 PDF·사진·DOCX·TXT에서 글자 꺼내기(폰 안 OCR, 동의 시 Gemini 다시 읽기) 완료 · 5단계 분석 진행·결과 요약(걸러 보기, 조항별 보기, 질문 모아 복사) 완료
 
 ## 쓰는 법
 ```

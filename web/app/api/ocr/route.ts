@@ -60,3 +60,25 @@ export async function POST(req: Request) {
   }
   return json(502, { code: "NO_MODEL", message: "사용할 수 있는 AI 모델을 찾지 못했어요." });
 }
+
+/**
+ * 준비 상태만 알려 준다 (키 값은 절대 돌려주지 않음). 화면이 버튼을 보여 줄지 정할 때 사용.
+ * ?check=1 이면 짧은 글 한 줄로 키·모델이 실제로 되는지 확인한다 (무료 사용량 1회).
+ */
+export async function GET(req: Request) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return json(200, { ready: false });
+  if (new URL(req.url).searchParams.get("check") !== "1") return json(200, { ready: true });
+  const tried: { model: string; status: number }[] = [];
+  for (const model of MODELS) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "'확인'이라고만 답하세요." }] }] }),
+    }).catch(() => null);
+    tried.push({ model, status: r?.status ?? 0 });
+    if (r?.ok) return json(200, { ready: true, ok: true, model, tried });
+    if (r && r.status !== 404) break;
+  }
+  return json(200, { ready: true, ok: false, tried });
+}
