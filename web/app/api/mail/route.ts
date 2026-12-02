@@ -15,8 +15,15 @@ const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10
 const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+$/;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export async function GET() {
+export async function GET(req: Request) {
   const ready = !!(process.env.BREVO_API_KEY && process.env.MAIL_FROM);
+  // ?test=1 : 보내는 사람 본인(MAIL_FROM)에게만 시험 메일 1통 (다른 주소로는 못 보냄)
+  if (ready && new URL(req.url).searchParams.get("test") === "1") {
+    return POST(new Request(req.url, { method: "POST", body: JSON.stringify({
+      to: process.env.MAIL_FROM, subject: "[ClearClause] 메일 보내기 시험",
+      body: "ClearClause 앱의 메일 보내기 기능 시험 메일입니다.\n이 메일이 받은편지함에 왔는지, 정크 메일함에 왔는지 확인해 주세요.",
+    }) }));
+  }
   const c = g.__mail?.day === today() ? g.__mail.n : 0;
   return json(200, { ready, remaining: Math.max(0, LIMIT - c), limit: LIMIT });
 }
