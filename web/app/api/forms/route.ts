@@ -65,7 +65,7 @@ function cleanLink(u: string): string | undefined {
 const SITE = "https://ai-contract-risk-reviewer.vercel.app";
 // 법제처는 신청서에 등록한 도메인을 referer로 확인한다 (Vercel 서버 IP는 매번 달라짐)
 const LAW_HEADERS = { accept: "application/json", referer: SITE + "/", origin: SITE };
-const stripTags = (v?: string) => v?.replace(/<[^>]*>/g, "").trim();
+const stripTags = (v?: string) => (v ?? "").replace(/<[^>]*>/g, "").trim();
 
 async function search(target: "licbyl" | "admbyl", oc: string, q: string, page: number): Promise<{ items: FormItem[]; total: number }> {
   const url = `${BASE}/DRF/lawSearch.do?OC=${encodeURIComponent(oc)}&target=${target}&type=JSON&search=1&display=30&page=${page}&query=${encodeURIComponent(q)}`;
