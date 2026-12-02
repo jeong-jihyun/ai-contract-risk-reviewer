@@ -1,0 +1,16 @@
+/* 파일·사진 가져오기 (4단계) */
+.import-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.import-btn { min-height: 64px; border-radius: 14px; border: 1.5px dashed #c5d2f5; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.import-btn:disabled { opacity: .5; }
+.progress { margin-top: 14px; }
+.progress-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.progress-top b { color: var(--primary); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 8px; background: #e3e8f2; overflow: hidden; margin-top: 6px; }
+.bar span { display: block; height: 100%; background: var(--primary); border-radius: 8px; transition: width 220ms; }
+.tips { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 18px; }
+.import-result { border-color: #c9d6fb; }
+.conf { font-size: 13px; font-weight: 700; color: var(--info); margin-top: 4px; }
+.conf.low { color: var(--medium-text); }
+.btn-small.strong { background: var(--primary); color: #fff; }
+.btn-small:disabled { opacity: .5; }
+.ai-consent { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--medium-soft); color: #6b4a12; font-size: 13px; line-height: 20px; }

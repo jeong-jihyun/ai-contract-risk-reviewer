@@ -6,6 +6,7 @@ import { SAMPLE_CONTRACT } from "@/lib/sample";
 import { findPii, maskPii, summarize } from "@/lib/pii";
 import { loadDraft, saveDraft, clearDraft, saveCurrent } from "@/lib/store";
 import { ArrowIcon } from "@/components/Icons";
+import FileImport, { methodLabel, type ImportInfo } from "@/components/FileImport";
 
 const MAX = 50000;
 
@@ -24,6 +25,10 @@ export default function ReviewInput() {
   const [toast, setToast] = useState("");
   const [busy, setBusy] = useState(false);
   const [restored, setRestored] = useState(false);
+  const [imported, setImported] = useState<ImportInfo | null>(null);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiAgree, setAiAgree] = useState(false);
+  const [aiProg, setAiProg] = useState("");
   const loaded = useRef(false);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
@@ -88,6 +93,42 @@ export default function ReviewInput() {
     changeText("");
     setAgree(false);
     clearDraft();
+  }
+
+  function onImported(t: string, info: ImportInfo) {
+    if (text.trim() && !confirm("지금 입력 칸의 글을 가져온 글로 바꿀까요?\n[취소]를 누르면 뒤에 이어 붙여요.")) changeText(text + "\n\n" + t);
+    else changeText(t);
+    if (!title) setTitle(info.fileLabel.replace(/\.(pdf|docx|txt|jpe?g|png|webp|heic)$/i, ""));
+    setImported(info);
+    setAiOpen(false);
+    setAiAgree(false);
+    setTab("paste");
+    setTimeout(() => document.getElementById("import-result")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  }
+
+  async function aiReread() {
+    const imgs = imported?.extracted.images;
+    if (!imgs?.length || !aiAgree || aiProg) return;
+    const out: string[] = [];
+    try {
+      for (let i = 0; i < imgs.length; i++) {
+        setAiProg(`AI가 읽는 중 (${i + 1}/${imgs.length}쪽)`);
+        const fd = new FormData();
+        fd.append("image", new File([imgs[i]], `page-${i + 1}.jpg`, { type: "image/jpeg" }));
+        const r = await fetch("/api/ocr", { method: "POST", body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.message || `AI가 읽지 못했어요. (${r.status})`);
+        out.push(j.text);
+      }
+      changeText(out.join("\n\n"));
+      setImported({ ...imported!, extracted: { ...imported!.extracted, confidence: undefined, notes: [...imported!.extracted.notes, "AI(Gemini)로 다시 읽은 글이에요."] } });
+      setAiOpen(false);
+      setToast("AI로 다시 읽었어요. 원본과 한 번 비교해 주세요.");
+    } catch (e) {
+      setToast((e as Error).message);
+    } finally {
+      setAiProg("");
+    }
   }
 
   function mask() {
@@ -155,10 +196,40 @@ export default function ReviewInput() {
           )}
         </div>
       ) : (
-        <div className="card" style={{ marginTop: 12 }}>
-          <p style={{ fontWeight: 700 }}>파일에서 글 가져오기</p>
-          <p className="muted" style={{ marginTop: 4 }}>PDF·사진·DOCX·TXT에서 글자를 꺼내는 기능은 4단계에서 만들어요. 지금은 텍스트 붙여넣기를 써 주세요.</p>
-          <span className="stage-tag">4단계에서 만들어요</span>
+        <FileImport onText={onImported} />
+      )}
+
+      {imported && tab === "paste" && (
+        <div className="card import-result" id="import-result">
+          <p style={{ fontWeight: 700 }}>{imported.fileLabel}</p>
+          <p className="muted">{methodLabel(imported.extracted.method)}{imported.extracted.method === "pdf-text" ? ` (${imported.extracted.pages}쪽)` : ""}</p>
+          {imported.extracted.confidence !== undefined && (
+            <p className={`conf${imported.extracted.confidence < 70 ? " low" : ""}`}>
+              인식 확신도 약 {imported.extracted.confidence}% {imported.extracted.confidence < 70 ? "· 틀린 글자가 많을 수 있어요" : ""}
+            </p>
+          )}
+          {imported.extracted.notes.map((n, i) => <p className="hint" key={i}>{n}</p>)}
+          <p className="hint">꺼낸 글에 틀린 글자가 있을 수 있어요. 위 입력 칸에서 원본과 비교해 고쳐 주세요.</p>
+          {imported.extracted.method === "ocr" && imported.extracted.images?.length ? (
+            !aiOpen ? (
+              <button className={`btn-small${(imported.extracted.confidence ?? 100) < 70 ? " strong" : ""}`} style={{ marginTop: 10 }} onClick={() => setAiOpen(true)}>
+                AI(Gemini)로 다시 읽기
+              </button>
+            ) : (
+              <div className="ai-consent">
+                <p><b>사진 {imported.extracted.images.length}장이 구글 Gemini 서버로 보내져요.</b></p>
+                <p className="hint">계약서 사진 속 이름·주소·계좌 같은 개인정보는 미리 가릴 수 없어요. 이 앱은 사진과 결과를 저장하지 않지만, 구글의 무료 이용 약관에 따라 처리돼요.</p>
+                <label className="check">
+                  <input type="checkbox" checked={aiAgree} onChange={(e) => setAiAgree(e.target.checked)} />
+                  <span>위 내용을 이해했고 사진을 보내는 데 동의해요.</span>
+                </label>
+                <div className="tool-row" style={{ marginTop: 8 }}>
+                  <button className="btn-small strong" disabled={!aiAgree || !!aiProg} onClick={aiReread}>{aiProg || "보내고 다시 읽기"}</button>
+                  <button className="btn-small ghost" disabled={!!aiProg} onClick={() => setAiOpen(false)}>그만두기</button>
+                </div>
+              </div>
+            )
+          ) : null}
         </div>
       )}
 
