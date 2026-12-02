@@ -25,3 +25,8 @@
 .review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .review-row .btn-review { margin-top: 0; }
 .btn-review.ghost { background: var(--primary-soft); color: var(--primary); }
+.cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cat-grid button { min-height: 52px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; color: #42506a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px; }
+.cat-grid button span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.cat-grid button.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+@media (min-width: 1000px) { .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

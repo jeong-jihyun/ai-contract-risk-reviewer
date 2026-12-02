@@ -128,7 +128,8 @@ export async function GET(req: Request) {
     }
     const items = ok.flatMap((x) => x.items);
     // '계약서'가 이름에 들어간 것을 먼저
-    items.sort((a, b) => Number(/계약서/.test(b.name)) - Number(/계약서/.test(a.name)) || b.date.localeCompare(a.date));
+    const isC = (n: string) => /계약서|약정서|협약서/.test(n) && !/신고|통보|통지서|보고서|신청서|요청서|요구서|증명서|필증|확인서|권유서|대장|명세서|목록/.test(n);
+    items.sort((a, b) => Number(isC(b.name)) - Number(isC(a.name)) || b.date.localeCompare(a.date));
     return json(200, { items, total: ok.reduce((s, x) => s + x.total, 0), page }, true);
   } catch {
     return json(502, { code: "UPSTREAM", message: "법제처 서버에 연결하지 못했어요." });

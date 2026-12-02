@@ -39,19 +39,29 @@ async function formText(f: { hwp?: string; pdf?: string; name: string }, step: (
 
 interface FormItem { source: string; name: string; law: string; org: string; kind: string; date: string; hwp?: string; pdf?: string; view?: string }
 
-/** 자주 찾는 표준계약서 — 법제처 별표·서식 검색어 */
-const PRESETS = [
-  { label: "주택 임대차", q: "주택임대차" },
-  { label: "상가 임대차", q: "상가건물 임대차" },
-  { label: "근로계약", q: "근로계약서" },
-  { label: "하도급", q: "하도급" },
-  { label: "용역", q: "용역계약" },
-  { label: "소프트웨어", q: "소프트웨어" },
-  { label: "예술인·방송", q: "표준계약서" },
-  { label: "가맹·대리점", q: "가맹" },
-  { label: "건설공사", q: "공사계약" },
-  { label: "부동산 매매", q: "매매계약서" },
+/** 분야별 표준계약서 — 법제처 별표·서식 검색어 (2026-12-02 실제 결과로 확인한 것만) */
+const CATEGORIES = [
+  { name: "부동산·임대차", topics: [
+    { label: "표준임대차계약서", q: "표준임대차계약서" }, { label: "주택 임대차", q: "주택임대차" },
+    { label: "분양 계약", q: "분양계약" }, { label: "토지 임대", q: "토지임대" }, { label: "부동산 매매", q: "부동산 매매" } ] },
+  { name: "근로·고용", topics: [
+    { label: "표준근로계약서", q: "표준근로계약서" }, { label: "기간제 근로", q: "기간제근로자" },
+    { label: "계절 근로", q: "계절근로" }, { label: "연습생", q: "연습생" } ] },
+  { name: "용역·IT", topics: [
+    { label: "용역 표준계약서", q: "용역표준계약서" }, { label: "소프트웨어", q: "소프트웨어" },
+    { label: "기술이전", q: "기술이전" }, { label: "연구개발 기술실시", q: "연구개발" } ] },
+  { name: "건설·공사", topics: [
+    { label: "공사 도급", q: "공사도급" }, { label: "하도급", q: "하도급" }, { label: "전기공사", q: "전기공사" } ] },
+  { name: "문화·예술", topics: [
+    { label: "방송·영상 출연", q: "출연표준계약서" }, { label: "공연예술", q: "공연예술" }, { label: "출판", q: "출판" },
+    { label: "방송작가", q: "방송작가" }, { label: "웹툰", q: "웹툰" } ] },
+  { name: "구매·판매", topics: [
+    { label: "물품 구매", q: "물품구매" }, { label: "위탁 판매", q: "위탁판매" }, { label: "대리점", q: "대리점" },
+    { label: "농산물 포전매매", q: "포전매매" }, { label: "축산 계열화", q: "축산계열화" } ] },
 ];
+
+/** 이름이 '계약서'인 서식만 (신고서·통보서·보고서 같은 행정 서식 제외) */
+const isContract = (name: string) => /계약서|약정서|협약서/.test(name) && !/신고|통보|통지서|보고서|신청서|요청서|요구서|증명서|필증|확인서|권유서|대장|명세서|목록/.test(name);
 
 const fmtDate = (d: string) => (/^\d{8}$/.test(d) ? `${d.slice(0, 4)}.${Number(d.slice(4, 6))}.${Number(d.slice(6))}` : d);
 
@@ -63,6 +73,7 @@ export default function FormsPage() {
   const [err, setErr] = useState("");
   const [ready, setReady] = useState<boolean | null>(null);
   const [onlyContract, setOnlyContract] = useState(true);
+  const [cat, setCat] = useState(0);
   const [working, setWorking] = useState<number | null>(null);
   const [step, setStep] = useState("");
   const [cardErr, setCardErr] = useState<{ i: number; msg: string } | null>(null);
@@ -137,7 +148,7 @@ export default function FormsPage() {
     }
   }
 
-  const shown = (items || []).filter((x) => !onlyContract || /계약/.test(x.name));
+  const shown = (items || []).filter((x) => !onlyContract || isContract(x.name));
 
   return (
     <>
@@ -160,12 +171,20 @@ export default function FormsPage() {
         <button className="btn-small strong" type="submit" disabled={busy || !q.trim()}>찾기</button>
       </form>
 
-      <p className="set-label" style={{ marginTop: 14 }}>자주 찾는 표준계약서</p>
-      <div className="chips">
-        {PRESETS.map((p) => (
+      <p className="set-label" style={{ marginTop: 16 }}>분야별로 고르기</p>
+      <div className="cat-grid" role="tablist" aria-label="분야">
+        {CATEGORIES.map((c, ci) => (
+          <button key={c.name} role="tab" aria-selected={cat === ci} className={cat === ci ? "on" : ""} onClick={() => setCat(ci)}>
+            {c.name}<span>{c.topics.length}가지</span>
+          </button>
+        ))}
+      </div>
+      <div className="chips" style={{ marginTop: 10 }}>
+        {CATEGORIES[cat].topics.map((p) => (
           <button key={p.q} className={q === p.q ? "on" : ""} onClick={() => run(p.q)} disabled={busy}>{p.label}</button>
         ))}
       </div>
+      <p className="hint" style={{ marginTop: 8 }}>가맹·상가건물 임대차 표준계약서는 법제처 법령·고시 서식에 없어 여기서는 찾을 수 없어요(공정거래위원회·법무부가 따로 공개).</p>
 
       {busy && (
         <div className="ai-loading" role="status"><div className="bar indeterminate"><span /></div><p className="hint">법제처에서 찾는 중…</p></div>
