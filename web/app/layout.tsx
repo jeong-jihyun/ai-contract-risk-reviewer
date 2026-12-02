@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import "./globals.css";
+import "./ui.css";
 
 export const metadata: Metadata = {
   title: "ClearClause · 계약서 주의 조항 검토",

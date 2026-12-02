@@ -53,3 +53,9 @@ def test_errors_and_cli(tmp_path, capsys):
     assert main([S, "--out", out]) == 0 and "주의 조항 점검" in open(out, encoding="utf-8").read()
     assert main([str(tmp_path / "none.txt")]) == 2
     (tmp_path / "e.txt").write_text(" "); assert main([str(tmp_path / "e.txt")]) == 2
+
+
+def test_pay_word_before_days_does_not_crash():
+    # '지급 … 90일' 순서에서 숫자 대신 '지급'을 숫자로 바꾸려다 멈추던 결함
+    r = report.review("제1조 (대금)\n대금 지급은 검수 후 90일 이내로 한다.")
+    assert "늦은 대금 지급" in {f["title"] for f in r["findings"]}

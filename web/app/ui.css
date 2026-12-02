@@ -1,0 +1,16 @@
+/* 입력·안내 (2단계) */
+.field { margin: 16px 0; }
+.field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.field input, .field textarea {
+  width: 100%; border: 1px solid #dce2ec; background: var(--surface); border-radius: 13px;
+  padding: 14px; color: var(--ink); outline: none; font-size: 16px; line-height: 1.6;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #315ef71a; }
+.notice { padding: 13px 14px; background: #eef3ff; border-radius: 13px; color: #455a83; font-size: 13px; line-height: 20px; margin: 14px 0; }
+
+/* 위험 칩 — 글자+아이콘 함께 */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: 800; line-height: 16px; }
+.chip-high { background: var(--high-soft); color: var(--high); }
+.chip-medium { background: var(--medium-soft); color: var(--medium-text); }
+.chip-info { background: var(--info-soft); color: var(--info); }
