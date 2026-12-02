@@ -1,6 +1,6 @@
 /** 폰 브라우저 저장소. 사생활 보호 모드 등에서 저장이 막혀도 앱이 멈추지 않게 감싼다. */
 import type { ReviewResult } from "./engine";
-import { addHistory, updateHistory, type HistoryItem } from "./history";
+import { addHistory, updateHistory, loadSettings, type HistoryItem } from "./history";
 
 const DRAFT = "cc.draft.v1";
 const CURRENT = "cc.current.v1";
@@ -40,7 +40,9 @@ export const saveCurrent = (c: CurrentReview) => {
   if (!c.shown) saveDraft({ title: c.title, text: c.text });
   // 새 검토는 기록에 자동 저장 (원문 포함, 이 폰에만)
   if (!c.historyId) {
-    const h = addHistory({ title: c.title, text: c.text, result: c.result, createdAt: c.createdAt, checked: c.checked });
+    const d = loadSettings().defaultSide;
+    if (d && !c.side) c = { ...c, side: d };
+    const h = addHistory({ title: c.title, text: c.text, result: c.result, createdAt: c.createdAt, checked: c.checked, side: c.side });
     if (h.ok) c = { ...c, historyId: h.id, dropped: h.dropped };
   } else if (c.checked) updateHistory(c.historyId, { checked: c.checked });
   return set(ss(), CURRENT, c);

@@ -1,0 +1,14 @@
+/* 설정 (9단계) */
+.set-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chips button { min-height: 40px; padding: 0 14px; border-radius: 20px; background: #edf0f6; color: #5b6779; font-size: 13px; font-weight: 700; border: 1.5px solid transparent; }
+.chips button.on { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.danger-btn { width: 100%; min-height: var(--tap); margin-top: 12px; border-radius: 12px; background: var(--high-soft); color: var(--high); font-weight: 700; font-size: 14px; }
+.rules { display: grid; gap: 8px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.rule-head { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; text-align: left; color: var(--muted); }
+.rule-title { flex: 1; font-weight: 700; color: var(--ink); font-size: 14px; }
+.rule-body { padding: 0 14px 12px; font-size: 14px; line-height: 22px; }
+.notice-list p { font-size: 13px; line-height: 21px; margin-bottom: 10px; color: #47546a; }
+.notice-list p:last-child { margin-bottom: 0; }
+.notice-list b { color: var(--ink); margin-right: 4px; }

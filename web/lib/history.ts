@@ -15,13 +15,15 @@ export interface HistoryItem {
   aiAgreed?: boolean;
   ai?: Record<number, { plain: string; risks: string[]; rewrites: string[]; subject: string; message: string; model?: string; at: number }>;
 }
-export interface Settings { retentionDays: number } // 0 = 직접 지울 때까지
+export interface Settings { retentionDays: number; defaultSide?: "갑" | "을" | "모름"; myName?: string; replyTo?: string } // retentionDays 0 = 직접 지울 때까지
 
 const ls = () => (typeof window === "undefined" ? undefined : window.localStorage);
 
 export function loadSettings(): Settings {
   try {
-    return { retentionDays: 0, ...JSON.parse(ls()?.getItem(SETTINGS) || "{}") };
+    const s = { retentionDays: 0, ...JSON.parse(ls()?.getItem(SETTINGS) || "{}") };
+    if (!s.replyTo) s.replyTo = ls()?.getItem("cc.replyTo.v1") || ""; // 8단계에서 쓰던 저장 위치
+    return s;
   } catch {
     return { retentionDays: 0 };
   }

@@ -224,7 +224,8 @@ export default function ResultPage() {
         이 결과는 규칙으로 문구를 찾은 검토 보조 정보예요. 규칙에 걸리지 않은 위험이 있을 수 있고, 법령·판례·계약 전체 맥락은 판단하지 않아요. 서명 전에 변호사 등 전문가에게 확인하세요.
       </div>
 
-      <Link href="/review" className="btn-primary">글 고치고 다시 검토하기</Link>
+      <Link href="/review/report" className="btn-primary">보고서 만들기 (PDF·메일·공유)</Link>
+      <Link href="/review" className="btn-primary btn-secondary" style={{ marginTop: 10 }}>글 고치고 다시 검토하기</Link>
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </>

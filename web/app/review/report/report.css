@@ -1,0 +1,34 @@
+/* 보고서 (9단계) — 화면과 A4 인쇄 공용 */
+.detail-nav-r { min-height: var(--tap); display: flex; align-items: center; }
+.detail-nav-r .back { color: var(--primary); font-weight: 700; font-size: 14px; }
+.report-actions { margin-bottom: 16px; }
+.mail-box { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.notice.warn-soft { background: var(--medium-soft); color: #6b4a12; margin: 10px 0 8px; }
+
+.report { background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); padding: 20px 18px; color: #17243a; }
+.rp-brand { font-size: 11px; font-weight: 800; letter-spacing: .5px; color: var(--primary); }
+.report h1 { font-size: 20px; line-height: 28px; margin: 6px 0 4px; }
+.rp-meta { font-size: 12px; color: #5b6779; }
+.rp-sum { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 13px; }
+.rp-sum td { border: 1px solid #dfe5ee; padding: 8px 6px; text-align: center; }
+.rp-item { border-top: 1px solid #e7ebf2; padding: 12px 0; break-inside: avoid; }
+.rp-item h2 { font-size: 15px; line-height: 22px; margin: 0 0 6px; }
+.rp-item p, .rp-item li { font-size: 13px; line-height: 20px; margin: 3px 0; }
+.rp-item ul { margin: 2px 0; padding-left: 18px; }
+.rp-item b { color: #47546a; margin-right: 4px; }
+.rp-quote { background: #f5f7fb; border-left: 3px solid #c94b4b; padding: 4px 8px; }
+.rp-rewrite { border: 1px dashed #c9d6fb; border-radius: 8px; padding: 4px 8px; }
+.rp-done { color: var(--success); font-size: 12px; }
+.rp-none, .rp-missing { font-size: 13px; padding: 10px 0; border-top: 1px solid #e7ebf2; }
+.rp-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e7ebf2; font-size: 11px; line-height: 17px; color: #6b7789; }
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff !important; padding: 0 !important; }
+  .app { max-width: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; min-height: 0 !important; background: #fff !important; }
+  .appbar, .nav, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+  .report { border: 0; padding: 0; }
+  .lv-high { color: #c94b4b !important; } .lv-medium { color: #a66a0c !important; } .lv-info { color: #4a78b8 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
