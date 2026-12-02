@@ -1,6 +1,41 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { review } from "@/lib/engine";
+import { saveCurrent } from "@/lib/store";
 import "./forms.css";
+
+const MAX_TEXT = 50000;
+const seqOf = (u?: string) => { try { return u ? new URL(u).searchParams.get("flSeq") : null; } catch { return null; } };
+
+/** 표준계약서 파일을 받아 글자로 바꿈: 한글(HWP)을 먼저, 안 되면 PDF */
+async function formText(f: { hwp?: string; pdf?: string; name: string }, step: (m: string) => void): Promise<string> {
+  let lastErr = "";
+  const hs = seqOf(f.hwp);
+  if (hs) {
+    step("한글(HWP) 파일을 받아 글자를 꺼내는 중…");
+    const r = await fetch(`/api/forms/file?seq=${hs}&type=hwp`).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    if (r?.ok && j.text) return j.text as string;
+    lastErr = j.message || "한글 파일을 읽지 못했어요.";
+  }
+  const ps = seqOf(f.pdf);
+  if (ps) {
+    step("PDF를 받는 중…");
+    const r = await fetch(`/api/forms/file?seq=${ps}&type=pdf`).catch(() => null);
+    if (r?.ok) {
+      const blob = await r.blob();
+      const { extractFiles } = await import("@/lib/extract");
+      const out = await extractFiles([new File([blob], `${f.name}.pdf`, { type: "application/pdf" })], (p) => step(`${p.label} ${p.total ? `${p.done}/${p.total}` : ""}`.trim()));
+      if (out.text.trim()) return out.text;
+      lastErr = "PDF에서 글자를 찾지 못했어요.";
+    } else {
+      const j = r ? await r.json().catch(() => ({})) : {};
+      lastErr = j.message || "PDF를 받지 못했어요.";
+    }
+  }
+  throw new Error(lastErr || "이 양식은 받을 파일이 없어요.");
+}
 
 interface FormItem { source: string; name: string; law: string; org: string; kind: string; date: string; hwp?: string; pdf?: string; view?: string }
 
@@ -28,6 +63,27 @@ export default function FormsPage() {
   const [err, setErr] = useState("");
   const [ready, setReady] = useState<boolean | null>(null);
   const [onlyContract, setOnlyContract] = useState(true);
+  const [working, setWorking] = useState<number | null>(null);
+  const [step, setStep] = useState("");
+  const [cardErr, setCardErr] = useState<{ i: number; msg: string } | null>(null);
+  const router = useRouter();
+
+  async function reviewForm(f: FormItem, i: number) {
+    if (working !== null) return;
+    setWorking(i);
+    setCardErr(null);
+    setStep("준비하는 중…");
+    try {
+      const text = (await formText(f, setStep)).slice(0, MAX_TEXT);
+      setStep("검토하는 중…");
+      const ok = saveCurrent({ title: `[표준] ${f.name}`.slice(0, 80), text, result: review(text), createdAt: Date.now() });
+      if (!ok) throw new Error("폰 저장 공간이 부족해요. 기록 탭에서 오래된 기록을 지워 주세요.");
+      router.push("/review/result");
+    } catch (e) {
+      setCardErr({ i, msg: (e as Error).message });
+      setWorking(null);
+    }
+  }
 
   useEffect(() => {
     fetch("/api/forms?status=1").then((r) => r.json()).then((j) => setReady(!!j.ready)).catch(() => setReady(false));
@@ -59,7 +115,7 @@ export default function FormsPage() {
     <>
       <div className="eyebrow">Standard forms</div>
       <h1>표준계약서 찾기</h1>
-      <p className="muted">법제처 국가법령정보의 법령·고시 별표·서식에서 표준계약서를 찾아 한글(HWP)·PDF로 받아요.</p>
+      <p className="muted">법제처 국가법령정보의 법령·고시 별표·서식에서 표준계약서를 찾아 받거나, 바로 검토해요.</p>
 
       {ready === false && (
         <div className="notice warn" style={{ display: "block" }}>법제처 검색이 아직 설정되지 않았어요. 설정이 끝나면 바로 쓸 수 있어요.</div>
@@ -96,6 +152,15 @@ export default function FormsPage() {
               <h3>{f.name}</h3>
               <p className="muted">{f.law}</p>
               <p className="hint">{[f.org, fmtDate(f.date)].filter(Boolean).join(" · ")}</p>
+              {(f.hwp || f.pdf) && (
+                <button className="btn-review" onClick={() => reviewForm(f, i)} disabled={working !== null} aria-busy={working === i}>
+                  {working === i ? "가져오는 중…" : "이 서식 검토하기"}
+                </button>
+              )}
+              {working === i && (
+                <div className="ai-loading" role="status"><div className="bar indeterminate"><span /></div><p className="hint">{step}</p></div>
+              )}
+              {cardErr?.i === i && <p className="error" role="alert">{cardErr.msg}</p>}
               <div className="tool-row" style={{ marginTop: 8 }}>
                 {f.hwp && <a className="btn-small" href={f.hwp} target="_blank" rel="noopener noreferrer">한글(HWP) 받기</a>}
                 {f.pdf && <a className="btn-small" href={f.pdf} target="_blank" rel="noopener noreferrer">PDF 받기</a>}

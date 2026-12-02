@@ -19,3 +19,6 @@
 .form-card .src.law { background: var(--primary-soft); color: var(--primary); }
 .form-card .src.adm { background: var(--medium-soft); color: var(--medium-text); }
 .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
+.btn-review { width: 100%; min-height: var(--tap); margin-top: 10px; border-radius: 13px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 800; }
+.btn-review:disabled { opacity: .55; }
+.form-card .ai-loading { margin-top: 10px; }
