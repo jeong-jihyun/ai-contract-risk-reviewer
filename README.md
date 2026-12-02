@@ -12,11 +12,14 @@
 | 결과 | 높음/중간/참고 요약, 수준별·조항별 보기, 빠진 내용, 상대방에게 물어볼 질문 모아 복사 |
 | 조항 상세 | 원문에서 걸린 문구 강조, 고쳐 쓸 문구 예시, 확인함 표시, **AI 해설**(Gemini, 동의 후 조항 1개만 전송), 메시지 초안 → 복사·공유·**메일 보내기** |
 | 보고서 | A4 보고서 → PDF 저장·인쇄, 복사·공유·메일 |
+| 양식 | 법제처 별표·서식(법령·고시)에서 표준계약서 찾기 → 한글(HWP)·PDF 받기, **이 서식 검토하기**(한글 파일은 서버에서, PDF는 폰에서 글자 꺼냄) |
 | 기록·설정 | 폰에만 저장, 검색·거르기·삭제, 보관 기간, 기본 입장·내 이름, 규칙 12개, 개인정보 안내 |
+
+**양식 검색**은 서버가 법제처에 검색어만 보냅니다(내 계약서는 보내지 않음).
 
 **밖으로 보내는 경우는 3가지뿐**: AI 해설(조항 1개 → Gemini), 사진 다시 읽기(사진 → Gemini), 메일 보내기(Brevo). 모두 사용자가 동의하거나 직접 누를 때만이며 서버에 저장하지 않습니다.
 
-**Vercel 환경변수**: `GEMINI_API_KEY`, `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` (선택: `GEMINI_MODEL`, `MAIL_DAILY_LIMIT`=20). 점검 주소: `/api/ocr?check=1`, `/api/ai?check=1`, `/api/mail?test=1`(보내는 사람 본인에게만).
+**Vercel 환경변수**: `GEMINI_API_KEY`, `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME`, `LAW_OC`(법제처 OPEN API 아이디, 신청서의 도메인으로 확인받음) (선택: `GEMINI_MODEL`, `MAIL_DAILY_LIMIT`=20). 점검 주소: `/api/ocr?check=1`, `/api/ai?check=1`, `/api/mail?test=1`(보내는 사람 본인에게만).
 
 **시험**: `python -m pytest -q`(8개) · `cd web && npm run parity`(JS 엔진이 Python과 같은지, 사례 25개) · 화면은 headless Chrome으로 320·375·390·430px 넘침·터치 영역(44px)·이름 없는 버튼·오프라인 동작을 확인. 폰 점검 목록: [docs/phone-checklist.md](docs/phone-checklist.md)
 
